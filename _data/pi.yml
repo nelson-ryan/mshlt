@@ -4,8 +4,10 @@
 
 # EXAMPLE -- replace or delete
 - education:
-    - "(1942) Ph.D. Physics, Princeton University"
-    - "(1939) B.S. Physics, Massachusetts Institute of Technology"
+    - "Master of Science<br>Human Language Technology<br>University of Arizona"
+    - "Master of Arts<br>Linguistics<br>University of Arizona"
+    - "Bachelor of Arts<br>Linguistics and French<br>University of Arizona"
   educationshort:
-    - "(1942) Ph.D. Physics, Princeton"
-    - "(1939) B.S. Physics, MIT"
+    - "Master of Science<br>Human Language Technology<br>University of Arizona"
+    - "Master of Arts<br>Linguistics<br>University of Arizona"
+    - "Bachelor of Arts<br>Linguistics and French<br>University of Arizona"
