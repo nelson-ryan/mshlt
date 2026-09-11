@@ -3,7 +3,7 @@
 # ============================================================
 name: "Ryan Nelson"
 title: "Linguist | NLP Engineer"
-institution: "University of Arizona"
+institution: ""
 email: ryan@nelsonr.dev
 photo: headshot.jpg  # place your photo in images/
 
@@ -11,21 +11,17 @@ photo: headshot.jpg  # place your photo in images/
 # STEP 2: Your Links (optional -- leave blank to hide an icon)
 # ============================================================
 links:
-  # google_scholar: "https://scholar.google.com/citations?user=B7vSqZsAAAAJ"
   github: "https://github.com/nelson-ryan"
-  # researchgate: "https://www.researchgate.net/"
-  # orcid: ""
-  # twitter: ""
   linkedin: "https://www.linkedin.com/in/ryan-nelson-b3245750/"
   resume: "papers/resume.pdf"  # e.g., "papers/cv.pdf"
 
 # ============================================================
 # STEP 3: Site Settings
 # ============================================================
-accent_color: "#8992a7"      # theme color; light and dark variants are derived automatically
-dark_mode: true              # set to false to disable dark mode entirely
-math: false                  # true loads MathJax on every page; or add `math: true` to individual pages
-description: "Something dot com!"
+accent_color: "#8992a7" # theme color; light and dark variants are derived automatically
+dark_mode: true         # set to false to disable dark mode entirely
+math: false             # true loads MathJax on every page; or add `math: true` to individual pages
+description: ""
 
 # When deploying with the included GitHub Actions workflow these are filled
 # in automatically from your Pages settings (user site, project site, or
@@ -38,7 +34,7 @@ analytics:
   google_id: ""          # Google Analytics 4 measurement ID, e.g. G-XXXXXXXXXX
   plausible_domain: ""   # Plausible: your site's domain, e.g. jsmith.github.io
   umami_website_id: ""   # Umami: website ID (and umami_src if self-hosted)
-  umami_src: ""          #   default https://cloud.umami.is/script.js
+  umami_src: ""          # default https://cloud.umami.is/script.js
   goatcounter: ""        # GoatCounter: your code, e.g. jsmith (for jsmith.goatcounter.com)
 
 # ============================================================
@@ -48,12 +44,10 @@ analytics:
 # navbar text without changing the URL.
 nav_pages:
   - name: about
-  # - name: teaching
-  - name: publications
   - name: portfolio
-  # - name: talks
-  - name: research
-  - name: blog
+  - name: resume
+  - name: publications
+  # - name: blog
 
 # ============================================================
 # STEP 5: Publications (assets/ref.bib)
@@ -62,7 +56,7 @@ nav_pages:
 # appears in the rendered list ("Last, F. M."); list the longest form first.
 scholar:
   last_name: Nelson
-  first_name: ["R.", "Ryan"]
+  first_name: ["Ryan", "R."]
   style: citesty
   locale: en
   source: /assets/

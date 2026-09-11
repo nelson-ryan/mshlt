@@ -21,9 +21,9 @@
 }
 
 .navbar-brand {
-  font-family: 'Source Serif 4', Georgia, serif;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-family: var(--font-head);
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--text-primary) !important;
   font-size: 1.125rem;
 

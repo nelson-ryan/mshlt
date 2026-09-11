@@ -13,10 +13,10 @@
 .chip {
   display: inline-block;
   padding: 0.25rem 0.875rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   border-radius: var(--radius-full);
   background-color: var(--accent-light);
   color: var(--accent);
@@ -54,7 +54,7 @@
   position: relative;
 
   .callout-title {
-    font-family: 'Source Serif 4', Georgia, serif;
+    font-family: var(--font-sans);
     font-weight: 700;
     font-size: 1.0625rem;
     color: var(--text-primary);
@@ -82,9 +82,9 @@
 
 // Variants
 .callout-success {
-  border-left-color: #16a34a;
+  border-left-color: #8a9a7b;
   background: linear-gradient(135deg, rgba(22, 163, 74, 0.08), transparent);
-  .callout-icon { color: #16a34a; }
+  .callout-icon { color: #8a9a7b; }
 }
 
 .callout-warning {

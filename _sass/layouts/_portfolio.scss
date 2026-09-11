@@ -1,0 +1,64 @@
+// =============================================================
+// Portfolio page — card grid
+// copied to get the "cards" of the research page, but freed of the grid
+// =============================================================
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-6);
+}
+
+.portfolio-card {
+  background: linear-gradient(
+    160deg,
+    var(--bg-card) 0%,
+    var(--bg-secondary) 100%
+  );
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: box-shadow var(--transition-slow), transform var(--transition-slow);
+  margin-bottom: var(--space-10);
+  max-width: 80ch;
+
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+  }
+
+  .portfolio-thumb {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 0;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover .portfolio-thumb {
+    transform: scale(1.04);
+  }
+
+  .portfolio-body {
+    padding: var(--space-6);
+  }
+
+  .portfolio-title {
+    font-family: var(--font-head);
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: var(--space-2);
+    &::after { display: none; }
+  }
+
+  .portfolio-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  & > p {
+    max-width: none;
+  }
+}

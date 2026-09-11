@@ -1,5 +1,7 @@
 # News items shown on the home page sidebar.
 # The 3 most recent are shown; all appear on /allnews.
 # Each entry needs: date, headline
-- date: 2026-08-21
+- date: 2026-08-22
   headline: "NLP Certificate awarded"
+- date: 2026-08-03
+  headline: "Began internship with Davis Selected Advisers"
