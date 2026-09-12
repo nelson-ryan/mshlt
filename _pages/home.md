@@ -26,6 +26,26 @@ I have a cat, a library, and a weakness for a good glass of wine.
 And if the mood takes me, I'm known to try my hand at poetry.
 There.
 
+<div class="code-frame">
+```python
+from absurd import Boulder
+import antigravity
+""" asdfasldfasd """
+s = "sdaf"
+class Foo:
+  def __init__(self):
+   pass
+```
+<div class="code-caption">
+Check me out.
+</div>
+</div>
+
+
+```python
+def hello():
+    print("heyoooo")
+```
 
 <div class="banner-frame" markdown="0">
     <img
@@ -36,13 +56,15 @@ There.
         loading="lazy"
     >
     <div class="banner-caption">
+
     I wonder if the new litterbox being lower is a result of her tendency to
+
     use it more in the mornings.
+
     </div>
 </div>
 
 <div class="callout callout-success" markdown="0">
-<div class="callout-title">{% include icon.html name="award" class="callout-icon" %}</div>
 <p>At the beginning, the universe was created. This made many people very angry and has been widely regarded as a bad move.</p>
 </div>
 

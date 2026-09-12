@@ -62,3 +62,69 @@
     max-width: none;
   }
 }
+
+// Modify code
+.highlighter-rouge {
+  margin: var(--space-8) 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+
+  .highlight {
+    border: none;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  pre {
+    border: none;
+    border-radius: 0;
+    margin: 0;
+  }
+}
+
+// Code block — editorial frame with caption, mirrors banner-frame
+.code-frame {
+  margin: var(--space-8) 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+
+  .highlight {
+    border: none;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  pre {
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding-bottom: var(--space-2);
+  }
+
+  .code-caption {
+    padding: var(--space-3) var(--space-4);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    font-style: italic;
+    background-color: var(--bg-secondary);
+
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  .highlighter-rouge {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
+  margin: 0;
+  }
+}

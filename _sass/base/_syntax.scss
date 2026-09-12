@@ -1,0 +1,78 @@
+// Kanagawa Lotus (light) / Kanagawa Dragon (dark) syntax theme for Rouge
+// Palette and role mapping taken directly from rebelot/kanagawa.nvim's
+// lua/kanagawa/themes.lua ("lotus" and "dragon" functions) and
+// lua/kanagawa/colors.lua, commit f491b0f. Author: Tommaso Laurenzi (rebelot).
+
+// --- Light mode: Kanagawa Lotus (default) ---
+.highlight {
+  background: #f0ece4;  // not kanagawa - site template bg-secondary
+  color: #545464;        // lotusInk1 (ui.fg)
+
+  .c, .c1, .cm, .cp, .cs { color: #8a8980; font-style: italic; }  // comment (lotusGray3)
+  .err { color: #e82424; }                                        // diag.error (lotusRed3)
+
+  .k, .kd, .kn, .kp, .kr { color: #624c83; font-style: italic; }  // keyword (lotusViolet4)
+  .kt { color: #597b75; }                                         // keyword.type -> type (lotusAqua)
+  .kc { color: #cc6d00; }                                         // keyword.constant -> constant (lotusOrange)
+
+  .o, .ow { color: #836f4a; }                                     // operator (lotusYellow2)
+  .p { color: #4e8ca2; }                                          // punctuation (lotusTeal1)
+
+  .n, .nv, .vc, .vg, .vi { color: #545464; }                      // name / variable -> "none" -> default fg
+  .nf { color: #4d699b; }                                         // function name -> fun (lotusBlue4)
+  .nc, .nn { color: #77713f; }                                    // class/namespace -> identifier (lotusYellow)
+  .nb, .bp { color: #597b75; }                                    // builtin -> type (lotusAqua)
+  .nd { color: #c84053; }                                         // decorator -> preproc (lotusRed)
+  .nt { color: #624c83; }                                         // tag -> keyword (lotusViolet4)
+  .ni { color: #6693bf; }                                         // entity -> special1 (lotusTeal2)
+  .ne { color: #c84053; }                                         // exception -> preproc (lotusRed)
+  .no { color: #cc6d00; }                                         // name.constant -> constant (lotusOrange)
+
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss {
+    color: #6f894e;                                                // string (lotusGreen)
+  }
+
+  .m, .mf, .mh, .mi, .mo { color: #b35b79; }                      // number (lotusPink)
+
+  .gh, .gu { color: #4d699b; font-weight: bold; }                 // generic heading/subheading
+  .gd { color: #d7474b; }                                          // generic deleted -> vcs.removed (lotusRed2)
+  .gi { color: #6e915f; }                                          // generic inserted -> vcs.added (lotusGreen2)
+  .gp { color: #8a8980; }                                          // generic prompt -> comment (lotusGray3)
+}
+
+// --- Dark mode: Kanagawa Dragon (override) ---
+[data-bs-theme="dark"] .highlight {
+  background: #181616;  // dragonBlack3 (ui.bg)
+  color: #c5c9c5;        // dragonWhite (ui.fg)
+
+  .c, .c1, .cm, .cp, .cs { color: #737c73; font-style: italic; }  // comment (dragonAsh)
+  .err { color: #E82424; }                                        // diag.error (samuraiRed)
+
+  .k, .kd, .kn, .kp, .kr { color: #8992a7; font-style: italic; }  // keyword (dragonViolet)
+  .kt { color: #8ea4a2; }                                         // keyword.type -> type (dragonAqua)
+  .kc { color: #b6927b; }                                         // keyword.constant -> constant (dragonOrange)
+
+  .o, .ow { color: #c4746e; }                                     // operator (dragonRed)
+  .p { color: #9e9b93; }                                          // punctuation (dragonGray2)
+
+  .n, .nv, .vc, .vg, .vi { color: #c5c9c5; }                      // name / variable -> "none" -> default fg
+  .nf { color: #8ba4b0; }                                         // function name -> fun (dragonBlue2)
+  .nc, .nn { color: #c4b28a; }                                    // class/namespace -> identifier (dragonYellow)
+  .nb, .bp { color: #8ea4a2; }                                    // builtin -> type (dragonAqua)
+  .nd { color: #c4746e; }                                         // decorator -> preproc (dragonRed)
+  .nt { color: #8992a7; }                                         // tag -> keyword (dragonViolet)
+  .ni { color: #949fb5; }                                         // entity -> special1 (dragonTeal)
+  .ne { color: #c4746e; }                                         // exception -> preproc (dragonRed)
+  .no { color: #b6927b; }                                         // name.constant -> constant (dragonOrange)
+
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss {
+    color: #8a9a7b;                                                // string (dragonGreen2)
+  }
+
+  .m, .mf, .mh, .mi, .mo { color: #a292a3; }                      // number (dragonPink)
+
+  .gh, .gu { color: #8ba4b0; font-weight: bold; }                 // generic heading/subheading
+  .gd { color: #C34043; }                                          // generic deleted -> vcs.removed (autumnRed)
+  .gi { color: #76946A; }                                          // generic inserted -> vcs.added (autumnGreen)
+  .gp { color: #737c73; }                                          // generic prompt -> comment (dragonAsh)
+}
