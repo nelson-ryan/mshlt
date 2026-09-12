@@ -1,22 +1,32 @@
 # Portfolio projects, shown on the Portfolio page in the order listed.
 # Github pages, I suppose
-# Each entry needs: name, description
+# Each entry needs: name, sortname, description
 # Optional: authors, website, repo, docs, paper
 
+- name: Topic Modeling
+  urlname: davis
+  repo: davis
+  image: /images/davis.svg
+  description: >-
+    Boy howdy.
+
 - name: convector
+  urlname: convector
   repo: convector
   image: /images/connections.svg
   description: >-
-    This sure is a project. I've got an inkling this will invite an age of discovery, the likes of which we've never seen the likes of which. People will rejoice and praise the clouds for their bounty of depair and grapefruit pizza.
+    This sure is a project.
 
-- name: asofterworld
-  repo: asofterworld
-  image: /images/asw.jpg
+- name: whiskr
+  urlname: whiskr
+  repo: whiskr
+  image: /images/whiskrwide.png
   description: >-
     This is, too!
 
-- name: whiskr
-  repo: whiskr
-  image: /images/whiskrwide.png
+- name: asofterworld
+  urlname: asofterworld
+  repo: asofterworld
+  image: /images/asw.jpg
   description: >-
     This is, too!

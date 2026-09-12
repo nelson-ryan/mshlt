@@ -14,9 +14,21 @@
           <a class="nav-link{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Home</a>
         </li>
         {% for nav in site.nav_pages %}
+        {% assign dropdown_items = site.data[nav.name] %}
+        {% if nav.name == 'portfolio' and dropdown_items.size > 0 %}
+        <li class="nav-item dropdown nav-dropdown">
+          <a class="nav-link dropdown-toggle{% if page.url contains nav.name %} active{% endif %}" href="{{ nav.name | prepend: '/' | relative_url }}">{% if nav.label %}{{ nav.label }}{% else %}{{ nav.name | capitalize }}{% endif %}</a>
+          <ul class="dropdown-menu">
+            {% for item in dropdown_items %}
+            <li><a class="dropdown-item" href="{{ '/' | append: nav.name | append: '/' | append: item.urlname | relative_url }}">{{ item.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+        {% else %}
         <li class="nav-item">
           <a class="nav-link{% if page.url contains nav.name %} active{% endif %}" href="{{ nav.name | prepend: '/' | relative_url }}">{% if nav.label %}{{ nav.label }}{% else %}{{ nav.name | capitalize }}{% endif %}</a>
         </li>
+        {% endif %}
         {% endfor %}
       </ul>
       <div class="d-flex align-items-center" style="gap: var(--space-2);">

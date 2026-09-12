@@ -56,11 +56,8 @@ def hello():
         loading="lazy"
     >
     <div class="banner-caption">
-
     I wonder if the new litterbox being lower is a result of her tendency to
-
     use it more in the mornings.
-
     </div>
 </div>
 

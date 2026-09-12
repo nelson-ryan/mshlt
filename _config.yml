@@ -44,6 +44,7 @@ analytics:
 # navbar text without changing the URL.
 nav_pages:
   - name: portfolio
+    dropdown: true
   - name: resume
   - name: publications
   # - name: blog
