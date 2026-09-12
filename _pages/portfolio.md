@@ -8,9 +8,16 @@ permalink: /portfolio/
 
 {% for project in site.data.portfolio %}
 <div class="portfolio-card">
+<a href="{{ project.repo | relative_url }}" class="portfolio-thumb-link">
 <img src="{{ project.image | relative_url }}" class="portfolio-thumb" height="200" alt="{{ project.name }}">
+</a>
 <div class="portfolio-body">
-<h2 class="portfolio-title">{{ project.name }}</h2>
+<h2 class="portfolio-title">
+<a href="{{ project.repo | relative_url }}">{{ project.name }}</a>
+<a href="{{ site.links.github }}/{{ project.repo }}" class="icon-link" title="{{ project.repo }}" >
+{% include icon.html name="github" %}
+</a>
+</h2>
 <p class="portfolio-desc">{{ project.description }}</p>
 </div>
 </div>
