@@ -3,14 +3,20 @@
 # Each entry needs: name, description
 # Optional: authors, website, repo, docs, paper
 
-- name: whiskr
-  repo: whiskr
-  image: /images/whiskrwide.png
+- name: convector
+  repo: convector
+  image: /images/connections.svg
   description: >-
     This sure is a project
 
 - name: asofterworld
   repo: asofterworld
   image: /images/asw.jpg
+  description: >-
+    This is, too!
+
+- name: whiskr
+  repo: whiskr
+  image: /images/whiskrwide.png
   description: >-
     This is, too!
