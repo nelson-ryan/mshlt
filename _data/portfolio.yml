@@ -3,7 +3,7 @@
 # Each entry needs: name, sortname, description
 # Optional: authors, website, repo, docs, paper
 
-- name: Topic Modeling
+- name: davis
   urlname: davis
   repo: davis
   image: /images/davis.svg
@@ -22,7 +22,7 @@
   repo: whiskr
   image: /images/whiskrwide.png
   description: >-
-    This is, too!
+    Oh no. What if my love for fluffy kittens is prone to confirmation bias?
 
 - name: asofterworld
   urlname: asofterworld

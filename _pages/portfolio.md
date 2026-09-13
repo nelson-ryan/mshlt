@@ -6,6 +6,8 @@ permalink: /portfolio/
 
 # Projects
 
+<div class="portfolio-grid">
+
 {% for project in site.data.portfolio %}
 <div class="portfolio-card">
 <a href="{{ '/portfolio/' | append: project.urlname | relative_url }}" class="portfolio-thumb-link">
@@ -22,6 +24,8 @@ permalink: /portfolio/
 </div>
 </div>
 {% endfor %}
+
+</div>
 
 {% unless site.data.portfolio.size > 0 %}
 <p class="text-muted">No projects listed yet. Add entries to <code>_data/portfolio.yml</code>.</p>

@@ -5,5 +5,9 @@ permalink: /portfolio/davis/
 ---
 
 <div class="callout callout-info" markdown="0">
-Finding a soulmate is like buying a house that gets uncomfortable when you talk about old boyfriends.
+Sure, the police can read your emails,
+<br>
+but what do you have to hide?
+<br>
+That was rhetorical. We already know.
 </div>

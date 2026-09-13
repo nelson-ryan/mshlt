@@ -18,6 +18,14 @@ When Zarathustra was thirty years old, he left his home and the lake of his home
 
 Thou great star! What would be thy happiness if thou hadst not those for whom thou shinest!
 
+<div class="banner-frame" markdown="0">
+    <img style="aspect-ratio: 9/1; object-fit: cover; object-position: center 40%"
+        src="{{ '/images/artemis.jpg' | relative_url }}"
+        alt="Felis catus Artemis"
+        loading="lazy"
+    >
+</div>
+
 ## About me
 
 Let's see, I hail from Waterdeep, the City of Splendours.
@@ -30,11 +38,12 @@ There.
 ```python
 from absurd import Boulder
 import antigravity
-""" asdfasldfasd """
-s = "sdaf"
-class Foo:
-  def __init__(self):
-   pass
+class Sisyphus:
+  """ Il faut imaginer Sisyphe heuruex """
+  def __init__(self, boulder: Boulder):
+    self._roll(boulder)
+  def _roll(self, boulder: Boulder):
+        self._roll(boulder)
 ```
 <div class="code-caption">
 Check me out.
