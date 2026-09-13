@@ -284,3 +284,19 @@
   }
 
 })();
+
+
+// ----- Code block scroll affordance -----
+
+function updateScrollShadow(el) {
+  var atStart = el.scrollLeft <= 0;
+  var atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+  el.classList.toggle('is-scrolled-left', !atStart);
+  el.classList.toggle('is-scrollable-right', !atEnd);
+}
+
+document.querySelectorAll('pre.highlight').forEach(function (el) {
+  updateScrollShadow(el);
+  el.addEventListener('scroll', updateScrollShadow.bind(null, el));
+  window.addEventListener('resize', updateScrollShadow.bind(null, el));
+});

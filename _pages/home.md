@@ -53,7 +53,6 @@ and returned to the University of Arizona in the HLT program.
 
 
 
-<div class="code-frame">
 ```python
 from absurd import Boulder
 class Sisyphus:
@@ -66,7 +65,6 @@ class Sisyphus:
         self._push()
 import antigravity
 ```
-</div>
 
 
 {% capture selected %}{% bibliography --query @*[selected=true] %}{% endcapture %}
