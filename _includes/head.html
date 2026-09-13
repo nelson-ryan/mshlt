@@ -57,7 +57,9 @@
   {% include analytics.html %}
   {% endif %}
 
+
   {% if page.math or site.math %}{% include mathjax.html %}{% endif %}
+  {% if page.mermaid or site.mermaid %}{% include mermaid.html %}{% endif %}
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
