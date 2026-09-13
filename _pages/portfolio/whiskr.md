@@ -4,6 +4,8 @@ layout: page
 permalink: /portfolio/whiskr/
 ---
 
+<h2><code style="color: var(--text-primary)">whiskr</code></h2>
+
 <div class="callout callout-info" markdown="0">
 There are two types of people in this world.
 <br>

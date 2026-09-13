@@ -81,7 +81,7 @@ def hello():
 
 <div class="section-card selected-pubs" markdown="0">
 {{ selected }}
-<p style="margin: var(--space-4) 0 0;"><a href="{{ '/publications' | relative_url }}">All publications &rarr;</a></p>
+<!-- <p style="margin: var(--space-4) 0 0;"><a href="{{ '/publications' | relative_url }}">All publications &rarr;</a></p> -->
 </div>
 {% endif %}
 
