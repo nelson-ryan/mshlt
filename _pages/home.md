@@ -8,71 +8,64 @@ permalink: /
 <p class="home-hero-sub">{{ site.title }}<br>{{ site.institution }}</p>
 
 <div class="chip-container" markdown="0">
-<a href="{{ '/research' | relative_url }}" class="chip">BERTopic</a>
 <a href="{{ '/research' | relative_url }}" class="chip">Distributional Semantics</a>
 <a href="{{ '/research' | relative_url }}" class="chip">Vector Embeddings</a>
 <a href="{{ '/research' | relative_url }}" class="chip">Neural Networks</a>
+<a href="{{ '/research' | relative_url }}" class="chip">BERTopic</a>
 </div>
 
-When Zarathustra was thirty years old, he left his home and the lake of his home, and went into the mountains. There he enjoyed his spirit and solitude, and for ten years did not weary of it. But at last his heart changed,—and rising one morning with the rosy dawn, he went before the sun, and spake thus unto it:
-
-Thou great star! What would be thy happiness if thou hadst not those for whom thou shinest!
-
 <div class="banner-frame" markdown="0">
-    <img style="aspect-ratio: 9/1; object-fit: cover; object-position: center 40%"
+    <img style="aspect-ratio: 12/1; object-fit: cover; object-position: center 40%"
         src="{{ '/images/artemis.jpg' | relative_url }}"
         alt="Felis catus Artemis"
         loading="lazy"
     >
 </div>
 
+<div
+    class="callout callout-info"
+    markdown="0"
+    style="font-size: .8em; font-style: italic;"
+>
+When Zarathustra was thirty years old, he left his home and the lake of his
+home, and went into the mountains.
+There he enjoyed his spirit and solitude, and for ten years did not weary of it.
+But at last his heart changed,—and rising one morning with the rosy dawn,
+he went before the sun, and spake thus unto it:
+</div>
+
 ## About me
 
-Let's see, I hail from Waterdeep, the City of Splendours.
-I'm a wizard of considerable acclaim, and scholar of exceptional accomplishment.
-I have a cat, a library, and a weakness for a good glass of wine.
-And if the mood takes me, I'm known to try my hand at poetry.
-There.
+As a Computational Linguist, my interests primarily lie in vector space,
+with projects in [distributional semantics](/portfolio/convector/) and
+[topic modeling](/portfolio/davis/).
+
+My entry into NLP and Computational Linguistics was a return to the domain of
+Linguistics, long before which I focused on theoretical morphosyntax in the
+paradigm of Distributed Morphology, with an emphasis on
+[Malagasy](/papers/malagasy/).
+
+During an intervening period of three-fifths of one-score years,
+I worked in a variety of industries, in which I saw opportunity to learn and
+apply programming skills.
+I then chose to further those skills within my familiar affinity of Linguistics
+and returned to the University of Arizona in the HLT program.
+
+
 
 <div class="code-frame">
 ```python
 from absurd import Boulder
-import antigravity
 class Sisyphus:
-  """ Il faut imaginer Sisyphe heuruex """
-  def __init__(self, boulder: Boulder):
-    self._roll(boulder)
-  def _roll(self, boulder: Boulder):
-        self._roll(boulder)
-################################################################################
+    """ Il faut imaginer Sisyphe heureux """
+    def __init__(self, boulder: Boulder):
+        self.boulder = boulder
+        self._push()
+    def _push(self):
+        self.boulder.roll()
+        self._push()
+import antigravity
 ```
-<div class="code-caption">
-Check me out.
-</div>
-</div>
-
-
-```python
-def hello():
-    print("heyoooo")
-```
-
-<div class="banner-frame" markdown="0">
-    <img
-        src="{{ '/images/whiskr.png' | relative_url }}"
-        alt="whiskr plot"
-        width="1400"
-        height="449"
-        loading="lazy"
-    >
-    <div class="banner-caption">
-    I wonder if the new litterbox being lower is a result of her tendency to
-    use it more in the mornings.
-    </div>
-</div>
-
-<div class="callout callout-success" markdown="0">
-<p>At the beginning, the universe was created. This made many people very angry and has been widely regarded as a bad move.</p>
 </div>
 
 
