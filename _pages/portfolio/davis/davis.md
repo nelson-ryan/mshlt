@@ -58,5 +58,10 @@ SentenceTransformer
 
 Doc2Vec? 
 
+### mlflow "sweep"
+
+
+### representation
+the ngram setting in CountVectorizer only applies to how topics are displayed, not how they are clustered
 
 {% include_relative uml.md %}
