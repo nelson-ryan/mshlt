@@ -122,10 +122,11 @@
   }
 
   .highlighter-rouge {
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  background-color: transparent;
-  margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: transparent;
+    margin: 0;
+    max-width: 65ch;
   }
 }
