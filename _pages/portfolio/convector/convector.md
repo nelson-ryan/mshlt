@@ -5,6 +5,9 @@ permalink: /portfolio/convector/
 ---
 
 <div class="callout callout-info" markdown="0">
-I used to think it was kind of exciting that someone listened to my phone calls.
-But it's not even a person.
+Missed Connection:
+<br>
+Everybody, everywhere.
+<br><br>
+I think I have spring fever.
 </div>
