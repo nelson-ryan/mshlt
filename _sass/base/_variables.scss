@@ -23,6 +23,8 @@
   --bg-primary: #f8f6f1;
   --bg-secondary: #f0ece4;
   --bg-card: #ffffff;
+  --bg-code1: var(--bg-primary);
+  --bg-code2: var(--bg-secondary);
   --text-primary: #2c2a25;
   --text-secondary: #5c5850;
   --text-muted: #6f6a61;
@@ -71,6 +73,8 @@
   --bg-primary: #1c1b18;
   --bg-secondary: #262520;
   --bg-card: #2a2924;
+  --bg-code1: var(--bg-card);
+  --bg-code2: var(--bg-secondary);
   --text-primary: #e8e4dc;
   --text-secondary: #b5b0a5;
   --text-muted: #9a958a;
