@@ -129,6 +129,21 @@ mjx-container a {
   fill: var(--accent) !important;
 }
 
+// table formatting
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.no-header thead {
+  display: none;
+}
+
 // Decorative thin rule
 hr {
   border: none;
