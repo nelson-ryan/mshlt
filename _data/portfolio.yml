@@ -6,7 +6,7 @@
 - name: davis
   urlname: davis
   repo: davis
-  image: /images/davis.svg
+  image: /images/arrow.svg
   description: >-
     Boy howdy.
 
