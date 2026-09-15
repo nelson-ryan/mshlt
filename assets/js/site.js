@@ -300,3 +300,19 @@ document.querySelectorAll('pre.highlight').forEach(function (el) {
   el.addEventListener('scroll', updateScrollShadow.bind(null, el));
   window.addEventListener('resize', updateScrollShadow.bind(null, el));
 });
+
+
+// ----- TOC sidebar: wrap post-TOC content for grid layout -----
+
+var tocList = document.getElementById('markdown-toc');
+if (tocList) {
+  var wrapper = document.createElement('div');
+  wrapper.className = 'toc-content';
+  var sibling = tocList.nextSibling;
+  while (sibling) {
+    var next = sibling.nextSibling;
+    wrapper.appendChild(sibling);
+    sibling = next;
+  }
+  tocList.parentNode.appendChild(wrapper);
+}

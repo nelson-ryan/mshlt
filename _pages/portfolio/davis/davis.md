@@ -5,6 +5,9 @@ permalink: /portfolio/davis/
 mermaid: true
 ---
 
+* TOC
+{:toc}
+
 # {{ page.title }}
 
 <div class="callout callout-info" markdown="0">
