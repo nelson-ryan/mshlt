@@ -8,25 +8,29 @@
   repo: davis
   image: /images/arrow.svg
   description: >-
-    Boy howdy.
+    Happiness is not a house where you can live.
 
 - name: convector
   urlname: convector
   repo: convector
   image: /images/connections.svg
   description: >-
-    This sure is a project.
+    I think you should make like a tree and just stand there while I go get my chainsaw.
 
 - name: whiskr
   urlname: whiskr
   repo: whiskr
   image: /images/whiskrwide.png
   description: >-
-    Oh no. What if my love for fluffy kittens is prone to confirmation bias?
+    Yes. Yes I am the fluffiest kitty oh my gosh ever.
+    <br>
+    And every day I learn to make myself smarter and fluffier.
+    <br>
+    I am the fluffy singularity.
 
 - name: asofterworld
   urlname: asofterworld
   repo: asofterworld
   image: /images/asw.jpg
   description: >-
-    This is, too!
+    There should be a word for the things we do not because we want to but because we want to be the kind of person who wants to.
