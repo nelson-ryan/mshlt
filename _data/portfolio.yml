@@ -6,7 +6,7 @@
 - name: davis
   urlname: davis
   repo: davis
-  image: /images/arrow.svg
+  image: /images/arrow-gradient.svg
   description: >-
     Happiness is not a house where you can live.
 
