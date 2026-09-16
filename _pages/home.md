@@ -8,15 +8,16 @@ permalink: /
 <p class="home-hero-sub">{{ site.title }}<br>{{ site.institution }}</p>
 
 <div class="chip-container" markdown="0">
-<a href="{{ '/research' | relative_url }}" class="chip">Distributional Semantics</a>
-<a href="{{ '/research' | relative_url }}" class="chip">Vector Embeddings</a>
-<a href="{{ '/research' | relative_url }}" class="chip">Neural Networks</a>
-<a href="{{ '/research' | relative_url }}" class="chip">BERTopic</a>
+<a href="{{ '/portfolio' | relative_url }}" class="chip">Distributional Semantics</a>
+<a href="{{ '/portfolio' | relative_url }}" class="chip">Vector Embeddings</a>
+<a href="{{ '/portfolio' | relative_url }}" class="chip">Neural Networks</a>
+<a href="{{ '/portfolio' | relative_url }}" class="chip">BERTopic</a>
 </div>
 
 <div class="banner-frame" markdown="0">
     <img style="aspect-ratio: 12/1; object-fit: cover; object-position: center 40%"
         src="{{ '/images/artemis.jpg' | relative_url }}"
+        title="Felis catus Artemis"
         alt="Felis catus Artemis"
         loading="lazy"
     >
