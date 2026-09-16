@@ -4,7 +4,7 @@
 
 .btn-pill {
   display: inline-block;
-  padding: 0.25rem 0.875rem;
+  padding: 0.15rem 0.6875rem;
   font-size: 0.75rem;
   font-weight: 600;
   border-radius: var(--radius-full);
@@ -23,7 +23,7 @@
   }
 
   &.btn-doi {
-    background-color: var(--text-primary);
+    background-color: var(--text-secondary);
     color: var(--bg-primary);
     &:hover { opacity: 0.85; color: var(--bg-primary); }
   }
