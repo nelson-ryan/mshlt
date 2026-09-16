@@ -8,14 +8,20 @@
   repo: davis
   image: /images/arrow-gradient.svg
   description: >-
-    Happiness is not a house where you can live.
+    Happiness is not
+    <br>
+    a house where you can live.
 
 - name: convector
   urlname: convector
   repo: convector
   image: /images/connections.svg
   description: >-
-    I think you should make like a tree and just stand there while I go get my chainsaw.
+    I think you should make like a tree
+    <br>
+    and just stand there while
+    <br>
+    I go get my chainsaw.
 
 - name: whiskr
   urlname: whiskr
@@ -33,4 +39,8 @@
   repo: asofterworld
   image: /images/asw.jpg
   description: >-
-    There should be a word for the things we do not because we want to but because we want to be the kind of person who wants to.
+    I want people to know that I'm a nerd, but
+    <br>
+    it feels weird to have to announce it.
+    <br>
+    So, could you tell people?
