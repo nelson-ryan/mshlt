@@ -1,0 +1,79 @@
+```mermaid
+classDiagram
+direction LR
+
+namespace Corpora[" "] {
+
+    class CorpusComponent {
+        <<abstract class>>
+        documents :: list[str]
+        timestamps :: list[pd.Timestamp]
+
+        load()
+        preprocess_docs()
+    }
+
+    class Corpus {
+        <<CorpusComponent>>
+        preprocessor :: Preprocessor
+        loader :: Loader
+        documents :: list[str]
+        timestamps :: list[pd.Timestamp]
+
+    }
+
+    class CorpusComposite {
+        <<CorpusComponent>>
+        documents :: generator[str]
+        timestamps :: generator[pd.Timestamp]
+    }
+}
+
+CorpusComposite --|> CorpusComponent
+Corpus --|> CorpusComponent
+Corpus --* CorpusComposite
+
+namespace Loaders[" "] {
+
+    class Loader {
+        <<abstract class>>
+        load()
+    }
+
+    class CSVLoader {
+        path :: str
+    }
+
+    class DatabaseLoader {
+        -engine
+    }
+
+}
+
+Loader <|-- CSVLoader
+Loader <|-- DatabaseLoader
+
+Corpus *-- Loader
+Corpus *-- Preprocessor
+
+namespace Preprocessors[" "] {
+
+    class Preprocessor {
+        <<abstractclass>>
+
+        validate_data()
+        clean_text()
+        lemmatize()
+    }
+
+    class EmailPreprocessor {
+    }
+
+    class TranscriptPreprocessor {
+    }
+
+}
+
+EmailPreprocessor --|> Preprocessor
+TranscriptPreprocessor --|> Preprocessor
+```

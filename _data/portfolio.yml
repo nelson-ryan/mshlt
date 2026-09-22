@@ -8,39 +8,28 @@
   repo: davis
   image: /images/arrow-gradient.svg
   description: >-
-    Happiness is not
-    <br>
-    a house where you can live.
+    Identifying trending topics among internal email correspondence with
+    BERTopic.
 
 - name: convector
   urlname: convector
   repo: convector
   image: /images/connections.svg
   description: >-
-    I think you should make like a tree
-    <br>
-    and just stand there while
-    <br>
-    I go get my chainsaw.
+    Categorizing related words via clustering of context vectors
+    trained on Wikipedia.
 
 - name: whiskr
   urlname: whiskr
   repo: whiskr
   image: /images/whiskrwide.png
   description: >-
-    Yes. Yes I am the fluffiest kitty oh my gosh ever.
-    <br>
-    And every day I learn to make myself smarter and fluffier.
-    <br>
-    I am the fluffy singularity.
+    Tracking my cat's weight and health by collecting and plotting
+    data from automated litterboxes.
 
 - name: asofterworld
   urlname: asofterworld
   repo: asofterworld
   image: /images/asw.jpg
   description: >-
-    I want people to know that I'm a nerd, but
-    <br>
-    it feels weird to have to announce it.
-    <br>
-    So, could you tell people?
+    Pipeline from webcomic images, OCR and OpenCV to SpaCy syntax parsing.
