@@ -43,11 +43,11 @@ h4 { font-size: 1.125rem; }
 p {
   color: var(--text-secondary);
   margin-bottom: var(--space-4);
-  max-width: 65ch;
+  max-width: var(--max-width);
 }
 
 li {
-  max-width: 65ch;
+  max-width: var(--max-width);
 }
 
 strong, b {

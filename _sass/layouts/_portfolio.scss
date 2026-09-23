@@ -72,7 +72,7 @@
   box-shadow: var(--shadow-md);
   border: 1px solid var(--border-color);
   background-color: var(--bg-card);
-  max-width: 65ch;
+  max-width: var(--max-width);
 
   .highlight {
     border: none;
