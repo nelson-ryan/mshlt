@@ -31,7 +31,7 @@ namespace Corpora[" "] {
 
 CorpusComposite --|> CorpusComponent
 Corpus --|> CorpusComponent
-Corpus --* CorpusComposite
+Corpus --o CorpusComposite
 
 namespace Loaders[" "] {
 
@@ -44,14 +44,24 @@ namespace Loaders[" "] {
         path :: str
     }
 
-    class DatabaseLoader {
+    class DbLoader {
         -engine
+        table
+    }
+
+    class EmailDbLoader {
+    }
+
+    class TranscriptDbLoader {
     }
 
 }
 
 Loader <|-- CSVLoader
-Loader <|-- DatabaseLoader
+Loader <|-- DbLoader
+
+DbLoader <|-- TranscriptDbLoader
+DbLoader <|-- EmailDbLoader
 
 Corpus *-- Loader
 Corpus *-- Preprocessor

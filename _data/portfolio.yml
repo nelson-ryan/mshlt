@@ -3,9 +3,9 @@
 # Each entry needs: name, sortname, description
 # Optional: authors, website, repo, docs, paper
 
-- name: davis
-  urlname: davis
-  repo: davis
+- name: DIRTopic
+  urlname: dirtopic
+  repo: dirtopic
   image: /images/arrow-gradient.svg
   description: >-
     Identifying trending topics among internal email correspondence with

@@ -39,7 +39,7 @@ he went before the sun, and spake thus unto it:
 
 In the capacity of a Computational Linguist, my interests primarily lie in
 vector space, with projects in [distributional semantics](/portfolio/convector/)
-and [topic modeling](/portfolio/davis/).
+and [topic modeling](/portfolio/dirtopic/).
 
 My entry into NLP and Computational Linguistics was a return to the domain of
 Linguistics, long before which I focused on theoretical morphosyntax in the
