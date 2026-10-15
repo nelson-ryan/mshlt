@@ -23,6 +23,9 @@ class DIRTopic(BERTopic):
     ...
 ```
 
+Difficulties with memory arose when expanding the corpus with more source documents
+
+Clusters seem to motivate a constant, high 
 
 ## The Corpus
 
@@ -118,6 +121,11 @@ Add MMR to help clear redundancy, as well, but the effect is not as apparent as 
 
 ### Change over time
 
+The goal is to highlight changes in topic prominence.
+
+{% cite mcq2008 --file references %};
+
+
 The temporal-change information touted by BERTopic primarily concerns how the
 words used within a given topic may change over time.
 Meanwhile, the visualization plots frequency over time.
@@ -131,5 +139,9 @@ Using frequency&mdash;or *relative* frequency&mdash;over time can be done more d
 
 
 
-
 {% include_relative uml.md %}
+
+
+## References
+
+{% bibliography --cited --file references %}

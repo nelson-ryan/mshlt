@@ -6,8 +6,8 @@ namespace Corpora[" "] {
 
     class CorpusComponent {
         <<abstract class>>
-        documents :: list[str]
-        timestamps :: list[pd.Timestamp]
+        documents :: generator[str]
+        timestamps :: generator[pd.Timestamp]
 
         load()
         preprocess_docs()
@@ -17,8 +17,8 @@ namespace Corpora[" "] {
         <<CorpusComponent>>
         preprocessor :: Preprocessor
         loader :: Loader
-        documents :: list[str]
-        timestamps :: list[pd.Timestamp]
+        documents :: generator[str]
+        timestamps :: generator[pd.Timestamp]
 
     }
 
