@@ -1,0 +1,22 @@
+img[data-expand], .language-mermaid svg { cursor: zoom-in; }
+
+body:has(.lightbox[open]) { overflow: hidden; } // no page scroll behind overlay
+
+.lightbox {
+  border: 0;
+  padding: 0;
+  max-width: 95vw;
+  max-height: 95vh;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  cursor: zoom-out;
+
+  &::backdrop { background-color: rgba(0,0,0,.6); backdrop-filter: blur(4px); }
+
+  img    { display: block; max-width: 95vw; max-height: 95vh; }
+  svg    { display: block; width: 90vw; height: auto; max-height: 90vh; padding: var(--space-4); }
+  iframe { display: block; width: 95vw; height: 90vh; border: 0; }
+}
+
+.lightbox-btn { display: block; margin: var(--space-2) 0 0 auto; font-size: .8em; }

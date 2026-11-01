@@ -316,3 +316,46 @@ if (tocList) {
   }
   tocList.parentNode.appendChild(wrapper);
 }
+
+
+// ---- lightbox
+(function () {
+  var lightbox = document.createElement('dialog');
+  lightbox.className = 'lightbox';
+  document.body.appendChild(lightbox);
+
+  function openLightbox(el) {
+    var copy;
+    if (el.tagName === 'IFRAME') {
+      copy = document.createElement('iframe');
+      copy.src = el.src;
+    } else {
+      copy = el.cloneNode(true);
+      copy.removeAttribute('style'); // drop preview cropping/sizing
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.showModal();
+  }
+
+  lightbox.addEventListener('click', function () { lightbox.close(); });
+  lightbox.addEventListener('close', function () { lightbox.replaceChildren(); });
+
+  document.addEventListener('click', function (e) {
+    if (lightbox.contains(e.target)) return;
+    var img = e.target.closest('img[data-expand]');
+    if (img) return openLightbox(img);
+    var diagram = e.target.closest('.language-mermaid svg');
+    if (diagram) openLightbox(diagram);
+  });
+
+  document.querySelectorAll('iframe[data-expand]').forEach(function (frame) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lightbox-btn';
+    btn.textContent = 'Expand';
+    btn.addEventListener('click', function () { openLightbox(frame); });
+    frame.insertAdjacentElement('afterend', btn);
+  });
+})();
+
+
