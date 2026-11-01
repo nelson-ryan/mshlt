@@ -18,14 +18,31 @@ but what do you have to hide?
 That was rhetorical. We already know.
 </a></div>
 
-```python
-class DIRTopic(BERTopic):
-    ...
-```
+This is the project that I undertook during my internship in 2026.
 
-Difficulties with memory arose when expanding the corpus with more source documents
+## Goals
 
-Clusters seem to motivate a constant, high 
+The goal of the project was to identify the salient topics among internal
+correspondece and identify changes in the topic prominence over time, such
+as to bring the attention of a portfolio manager to the rising prominence of
+topics that may be relevant to investment decisions.
+
+Thus the base requirements of the project were:
+
+* Identify topics among the corpus
+* Represent changes in topic prominence over time
+
+Additionally, the project needed to be
+
+* Scalable to new corpora that may be differently formatted  
+* Maintainable and extensible
+* Accessible by the audience of non-technical users
+
+At the time that I joined the project, the state-of-the-art
+[BERTopic](https://maartengr.github.io/BERTopic/index.html) had already
+been selected as the basis of the model.
+[My prior experience with vector clustering](/portfolio/convector) lended itself
+directly to the clustering component of BERTopic.
 
 ## The Corpus
 
@@ -42,6 +59,18 @@ corpus = dirtopic.Corpus(
 corpus.load()
 corpus.preprocess_docs()
 ```
+
+## Design
+
+## Challenges
+
+### Parameter Decisions
+
+### Memory/Processing Limitations
+
+Difficulties with memory arose when expanding the corpus with more source documents
+
+Clusters seem to motivate a constant, high 
 
 ### Elements
 
@@ -100,6 +129,7 @@ had a "student housing" cluster that was the largest topic there.
 Meanwhile, the run that differed only in having 0.0 espilon had the student
 housing cluster much lower, but related topics (granted, one related to "campus"
 was the only I was able to identify) was separate
+
 ------------------------
 
 
@@ -117,6 +147,9 @@ Surely the same applies to `reduce_frequent_words` which I want leave on for eve
 
 Add MMR to help clear redundancy, as well, but the effect is not as apparent as `reduce_frequent_words`
 
+### Honing clustering
+
+At high min_cluster_size 3000 with 0.1 eps, notable topics are missing, ~~seemingly due to merging. 495bd (ditm_cluster_testing_20262028) is missing "pandemic" but appears to be part of "work remotely, coronavirus, office week"~~ no because 3000 
 
 
 ### Change over time
@@ -137,7 +170,7 @@ For our purposes, this is likely overkill, doing a lot of work that we wouldn't 
 
 Using frequency&mdash;or *relative* frequency&mdash;over time can be done more directly. Although--- the deeper html features are 
 
-
+alpha0 serves to stop zeros from breaking the math
 
 {% include_relative uml.md %}
 

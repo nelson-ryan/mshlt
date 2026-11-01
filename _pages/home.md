@@ -11,6 +11,7 @@ permalink: /
 <a href="{{ '/portfolio' | relative_url }}" class="chip">Distributional Semantics</a>
 <a href="{{ '/portfolio' | relative_url }}" class="chip">Vector Embeddings</a>
 <a href="{{ '/portfolio' | relative_url }}" class="chip">Neural Networks</a>
+<a href="{{ '/portfolio' | relative_url }}" class="chip">Semantic Matching</a>
 <a href="{{ '/portfolio' | relative_url }}" class="chip">BERTopic</a>
 </div>
 
