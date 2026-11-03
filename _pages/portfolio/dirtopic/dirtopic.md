@@ -21,8 +21,11 @@ That was rhetorical. We already know.
 
 # <a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} DIRTopic (<code>ditm</code>) Topic Model</a>
 
-I undertook this project during my internship in 2026.
-
+I undertook this project during my internship in 2026 at the very company that 
+I had left before beginning the HLT program, at which time the company had
+no inkling of undertaking any projects relating to NLP. I had maintained good
+relations with the company, who was eager to bring me in to serve as the
+primary NLP engineer for the project.
 
  - [ ]  What did you do in this project?  
  - [ ]  What was the goal, and how did you plan to achieve it?  
@@ -46,17 +49,18 @@ this project more generally?
 
 ## Goals
 
-The goal of the project was to identify the salient topics among internal
-correspondece and to identify changes in the topic prominence over time.
-The ouput is presented to a portfolio manager to assess rises or falls of such
-topic prominence in relation to investment decisions.
+The goal of the project was to identify the salient topics among a timestamped
+corpus and to identify changes in the topic prominence over time.
+The output is presented to a portfolio manager to assess any rises or falls of
+such topic prominence such that they might inform approaches to investment
+decisions.
 
 Thus the base requirements of the project were:
 
 * Identify topics among the corpus
 * Represent changes in topic prominence over time
 
-Additionally, the project needed to be
+Additionally, the project needed to be:
 
 * Scalable to new corpora that may be differently formatted  
 * Maintainable and extensible
@@ -67,39 +71,70 @@ Additionally, the project needed to be
 At the time that I joined the project, the state-of-the-art
 [BERTopic](https://maartengr.github.io/BERTopic/index.html) had already
 been selected as the basis of the model.
-[My prior experience with vector clustering](/portfolio/convector) lended itself
+While BERTopic itself had been unfamiliar to me at the time that I began,
+my prior experience with vector clustering using
+DBSCAN&mdash;in [a project](/portfolio/convector)
+that grew as part of LING 582 (Advanced Statistical NLP)&mdash;ended itself
 directly to the clustering component of BERTopic.
 
-For me:
+I inherited a basic outline of such a model, although I still needed to:
 
-- Extensibility/maintianability of the project
+* Design the project to ensure extensibility and maintainability
+* Assess the appropriateness of BERTopic components
+* Calibrate the model
+* Create a prominence-over-time visualization
 
-- Assessment of BERTopic components
 
-- Calibration of the model
+### Design
 
+At the time that I began, it was known that the production model would be
+fed from a database, whereas the originally available data was a sample of
+the corpus in CSV format. The course LING 508 (Computational Techniques
+for Linguists) in particular was instrumental, as it equipped me to understand
+how to handle the needed separation of concerns in the design.
 
-### The Corpus
+I chose a 
+[composite-leaf design pattern](https://en.wikipedia.org/wiki/Composite_pattern)
+for the corpus in order to allow for drop-in replacements of corpus sources
+as well as allowing for additional corpora to be included in the composite
+without affecting the API treatment of the corpus as a whole.
 
-Primarily emails
+Each `Corpus`, then, has components that can be similarly-readily changed:
+* `Loader`: Specifies the data source and retrieves therefrom
+ * `CsvLoader` : 
+ * `DbLoader`: Contains the database connection and query, with subclasses to
+ define data-source-specific normalization.
+* `Preprocessor` : Performs corpus-type-specific cleaning
 
-Transcripts of some manner of meeting (it doesn't matter what they are)
+<table>
+    <tr>
+        <th rowspan=3><code>Loader</code></th>
+        <td colspan=2><code>CsvLoader</code></td>
+    </tr>
+    <tr>
+        <th rowspan=2><code>DbLoader</code></th>
+        <th><code>EmailDbLoader</code></th>
+    </tr>
+    <tr>
+        <td><code>TranscriptDbLoader</code></td>
+    </tr>
+    <tr>
+        <th rowspan=3><code>Preprocessor</code></th>
+        <td colspan=2><code>EmailPreprocessor</code></td>
+    </tr>
+    <tr>
+        <td colspan=2><code>TranscriptPreprocessor</code></td>
+    </tr>
+</table> <br>
 
-```python
-import dirtopic
-corpus = dirtopic.Corpus(
-    loader = EmailDbLoader(),
-    preprocessor = EmailPreprocessor()
-)
-corpus.load()
-corpus.preprocess_docs()
-```
+halsdfoj
 
 {% include_relative corpora.md %}
 
-### Separation of Concerns
-
 #### Preprocessors
+
+The `Preprocessor` also defines `lemmatize()`, which is invariant across
+its subclasses, to ensure that the 
 
 #### Loaders
 

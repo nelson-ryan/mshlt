@@ -2,38 +2,8 @@
 classDiagram
 direction LR
 
-namespace Corpora[" "] {
 
-    class CorpusComponent {
-        <<abstract class>>
-        documents :: generator[str]
-        timestamps :: generator[pd.Timestamp]
-
-        load()
-        preprocess_docs()
-    }
-
-    class Corpus {
-        <<CorpusComponent>>
-        preprocessor :: Preprocessor
-        loader :: Loader
-        documents :: generator[str]
-        timestamps :: generator[pd.Timestamp]
-
-    }
-
-    class CorpusComposite {
-        <<CorpusComponent>>
-        documents :: generator[str]
-        timestamps :: generator[pd.Timestamp]
-    }
-}
-
-CorpusComposite --|> CorpusComponent
-Corpus --|> CorpusComponent
-Corpus --o CorpusComposite
-
-namespace Loaders[" "] {
+namespace Loaders {
 
     class Loader {
         <<abstract class>>
@@ -45,8 +15,10 @@ namespace Loaders[" "] {
     }
 
     class DbLoader {
-        -engine
+        db_url
+        engine
         table
+        tablecols
     }
 
     class EmailDbLoader {
@@ -57,21 +29,35 @@ namespace Loaders[" "] {
 
 }
 
-Loader <|-- CSVLoader
-Loader <|-- DbLoader
+namespace Corpora {
 
-DbLoader <|-- TranscriptDbLoader
-DbLoader <|-- EmailDbLoader
+    class CorpusComponent {
+        <<abstract class>>
+        documents
+        documents_untokenized
+        timestamps
+        load()
+        build_stopwords()
+        preprocess_docs()
+        frame()
+    }
 
-Corpus *-- Loader
-Corpus *-- Preprocessor
+    class Corpus {
+        loader :: Loader
+        preprocessor :: Preprocessor
+        min_tokens :: int
+    }
 
-namespace Preprocessors[" "] {
+    class CorpusComposite {
+        corpora :: list[CorpusComponent]
+    }
+
+}
+
+namespace Preprocessing {
 
     class Preprocessor {
-        <<abstractclass>>
-
-        validate_data()
+        <<abstract class>>
         clean_text()
         lemmatize()
     }
@@ -84,6 +70,20 @@ namespace Preprocessors[" "] {
 
 }
 
-EmailPreprocessor --|> Preprocessor
-TranscriptPreprocessor --|> Preprocessor
+CorpusComponent <|-- Corpus
+CorpusComponent <|-- CorpusComposite
+CorpusComposite o-- "1..*" CorpusComponent
+
+Corpus *-- Loader
+Corpus *-- Preprocessor
+
+Loader <|-- CSVLoader
+Loader <|-- DbLoader
+DbLoader <|-- EmailDbLoader
+DbLoader <|-- TranscriptDbLoader
+
+Preprocessor <|-- EmailPreprocessor
+Preprocessor <|-- TranscriptPreprocessor
+
+
 ```
