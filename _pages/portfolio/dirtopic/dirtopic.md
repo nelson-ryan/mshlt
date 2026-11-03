@@ -8,13 +8,15 @@ mermaid: true
 * TOC
 {:toc}
 
-<div class="callout callout-info" markdown="0"><a style="font-weight:400" href="https://asofterworld.com/index.php?id=871">
+<div class="callout callout-info" markdown="0">
+<a style="font-weight:400" href="https://asofterworld.com/index.php?id=871">
 Sure, the police can read your emails,
 <br>
 but what do you have to hide?
 <br>
 That was rhetorical. We already know.
-</a></div>
+</a>
+</div>
 
 # {{ page.title }}
 

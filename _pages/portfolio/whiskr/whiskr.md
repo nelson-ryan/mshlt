@@ -7,14 +7,17 @@ permalink: /portfolio/whiskr/
 * TOC
 {:toc}
 
-<h2><code style="color: var(--text-primary)">{{ page.title }}</code></h2>
-
 <div class="callout callout-info" markdown="0">
-There are two types of people in this world.
+<a style="font-weight:400" href="https://asofterworld.com/index.php?id=386">
+Yes. Yes I am the fluffiest kitty oh my gosh ever.
 <br>
-The people who will leave here alive,
+And every day I learn how to make myself smarter and fluffier.
 <br>
-and the people who spraypainted my cat.
+I am the fluffly singularity.
+</a>
 </div>
 
+# <code style="color: var(--text-primary)">{{ page.title }}</code>
+
 ## Artemis
+
