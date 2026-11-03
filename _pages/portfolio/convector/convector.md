@@ -16,7 +16,7 @@ I think I have spring fever.
 </div>
 
 
-# <code style="color: var(--text-primary)">{{ page.title }}</code>
+# <a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} <code>{{ page.title }}</code></a>
 
 ## Project description
 

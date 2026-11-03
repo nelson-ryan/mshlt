@@ -4,8 +4,14 @@ layout: page
 permalink: /portfolio/asofterworld/
 ---
 
-<h2><code style="color: var(--text-primary)">{{ page.title }}</code></h2>
-
 <div class="callout callout-info" markdown="0">
-In the caves behind my house I found the ruins of a softer world.<br>Kindness couldn't save them.
+<a style="font-weight:400" href="https://asofterworld.com/index.php?id=1237">
+In the caves behind my house I found the ruins
+<br>
+of a softer world.
+<br>
+Kindness couldn't save them.
+</a>
 </div>
+
+# <a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} <code>{{ page.title }}</code></a>

@@ -1,5 +1,5 @@
 ---
-title: "DIRTopic (`ditm`) Topic Model"
+title: "DIRTopic"
 layout: page
 permalink: /portfolio/dirtopic/
 mermaid: true
@@ -9,6 +9,7 @@ mermaid: true
 {:toc}
 
 <div class="callout callout-info" markdown="0">
+{% include icon.html name="quote" class="callout-icon" %}
 <a style="font-weight:400" href="https://asofterworld.com/index.php?id=871">
 Sure, the police can read your emails,
 <br>
@@ -18,7 +19,7 @@ That was rhetorical. We already know.
 </a>
 </div>
 
-# {{ page.title }}
+# <a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} DIRTopic (<code>ditm</code>) Topic Model</a>
 
 I undertook this project during my internship in 2026.
 

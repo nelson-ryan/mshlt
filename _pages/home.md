@@ -27,13 +27,20 @@ permalink: /
 <div
     class="callout callout-info"
     markdown="0"
-    style="font-size: .8em; font-style: italic;"
+    style="font-size: .9em; font-style: italic;"
 >
+<a style="font-weight:400"
+href="https://www.gutenberg.org/files/1998/1998-h/1998-h.htm#link2H_4_0004"
+title="Nietzsche, Thus Spake Zarathustra (tr. Thomas Common)"
+aria-label="Source: Nietzsche, Thus Spake Zarathustra"
+>
+{% include icon.html name="quote" class="callout-icon" %}
 When Zarathustra was thirty years old, he left his home and the lake of his
 home, and went into the mountains.
 There he enjoyed his spirit and solitude, and for ten years did not weary of it.
 But at last his heart changed,—and rising one morning with the rosy dawn,
 he went before the sun, and spake thus unto it:
+</a>
 </div>
 
 ## About me
@@ -48,13 +55,33 @@ paradigm of Distributed Morphology, with an emphasis on
 [Malagasy](/papers/malagasy/).
 
 During an intervening period of three-fifths of one-score years,
-I worked in a variety of industries, in which I saw opportunity to learn and
-apply programming skills.
-I then chose to further those skills within my familiar affinity of Linguistics
-and returned to the University of Arizona in the HLT program.
+I worked as some form of data analyst in a variety of industries, in which I
+found opportunity to learn and apply programming skills to the benefit of my
+role in those positions. An early such position used VBA and SQL, where I
+also leveraged R for some projects. In later positions I began moving to
+Python, a bit of JavaScript in one role, and I held a position at a company
+where requirements were such that I used SQL and Powershell exclusively.
+
+In a similar spirit, I undertook personal programming projects, including
+[an endeavor to retrieve and parse](/porfolio/asofterworld/) the content of the
+concluded webcomic-adjacent art project&mdash;with which I have no
+affiiation&mdash;[A Softer World](https://asofterworld.com/).
+I also developed a project ot monitor the well-being and health of my cat
+by tracking and plotting her weight and her litter box usage in
+[whiskr](/portfolio/whiskr/), written in R.
+
+I have become an ardently zealoud user of `vim` and `nvim`.
+
+In the latest two years of this period, my role was nominally that of a
+database administrator, while much of my work was in creating scripts and
+utilities to support internal systems.
+
+I then chose to further my development skills within my familiar affinity of
+Linguistics; thus returned to the University of Arizona in the HLT program,
+thereby rejoining my new career path with my LInguistics background.
 
 In the capacity of a mass of mushy neurons piloting a skeleton wrapped in meat,
-I enjoy other things, too.
+I find enjoyment in my cat, philosophy, and the absence of extreme heat.
 
 
 ```python

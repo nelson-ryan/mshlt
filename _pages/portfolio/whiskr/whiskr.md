@@ -17,7 +17,7 @@ I am the fluffly singularity.
 </a>
 </div>
 
-# <code style="color: var(--text-primary)">{{ page.title }}</code>
+# <a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} <code>{{ page.title }}</code></a>
 
 ## Artemis
 
