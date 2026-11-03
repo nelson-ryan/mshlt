@@ -1,5 +1,5 @@
 ---
-title: "Topic Modeling"
+title: "DIRTopic (`ditm`) Topic Model"
 layout: page
 permalink: /portfolio/dirtopic/
 mermaid: true
@@ -7,8 +7,6 @@ mermaid: true
 
 * TOC
 {:toc}
-
-# {{ page.title }}
 
 <div class="callout callout-info" markdown="0"><a style="font-weight:400" href="https://asofterworld.com/index.php?id=871">
 Sure, the police can read your emails,
@@ -18,14 +16,37 @@ but what do you have to hide?
 That was rhetorical. We already know.
 </a></div>
 
-This is the project that I undertook during my internship in 2026.
+# {{ page.title }}
+
+I undertook this project during my internship in 2026.
+
+
+ - [ ]  What did you do in this project?  
+ - [ ]  What was the goal, and how did you plan to achieve it?  
+ - [ ]  What problems did you encounter, and how did you solve them?  
+ - [ ]  What libraries or tools did you use?  
+   - [x] BERTopic
+   - [x] SpaCy
+   - [x] HDBSCAN
+   - [x] UMAP
+   - [x] SQLAlchemy
+ - [ ]  What were you able to apply from past courses?
+   - [x] Design
+   - [x] Vector embeddings
+ - [ ]  What did you have to learn that was specific to this project?  
+   - [ ] Fightin' Words, log-odds z
+ - [ ]  What was the state at the completion of the project? Are there future
+plans for what your internship host will do with your contributions, or with
+this project more generally?  
+   - [ ] Rolling query periods (reit has a "short memory")
+   - [ ] Streamlit
 
 ## Goals
 
 The goal of the project was to identify the salient topics among internal
-correspondece and identify changes in the topic prominence over time, such
-as to bring the attention of a portfolio manager to the rising prominence of
-topics that may be relevant to investment decisions.
+correspondece and to identify changes in the topic prominence over time.
+The ouput is presented to a portfolio manager to assess rises or falls of such
+topic prominence in relation to investment decisions.
 
 Thus the base requirements of the project were:
 
@@ -38,13 +59,24 @@ Additionally, the project needed to be
 * Maintainable and extensible
 * Accessible by the audience of non-technical users
 
+## Approach
+
 At the time that I joined the project, the state-of-the-art
 [BERTopic](https://maartengr.github.io/BERTopic/index.html) had already
 been selected as the basis of the model.
 [My prior experience with vector clustering](/portfolio/convector) lended itself
 directly to the clustering component of BERTopic.
 
-## The Corpus
+For me:
+
+- Extensibility/maintianability of the project
+
+- Assessment of BERTopic components
+
+- Calibration of the model
+
+
+### The Corpus
 
 Primarily emails
 
@@ -60,49 +92,23 @@ corpus.load()
 corpus.preprocess_docs()
 ```
 
-## Design
-
-## Challenges
-
-### Parameter Decisions
-
-### Memory/Processing Limitations
-
-Difficulties with memory arose when expanding the corpus with more source documents
-
-Clusters seem to motivate a constant, high 
-
-### Elements
-
 {% include_relative corpora.md %}
 
-#### Cleaning
+### Separation of Concerns
 
-Regex
+#### Preprocessors
 
-#### Tokenization/Lemmatization
+#### Loaders
 
-SpaCy
+### Modeling
 
-### Composite Design Pattern
-
-Multiple corpora
-
-Testing with CSV to Database
-
-
-## Modeling
-
-### Computational Hurdles
-
-
-### HDBSCAN
+#### HDBSCAN
 
 Computationally-intensive clustering
 
  - Excluding Probabilities completely eliminated this as a bottleneck
 
-### Sentence embeddings
+#### Sentence embeddings
 
 SentenceTransformer
 
@@ -119,7 +125,8 @@ The parameters explored were:
 The primary lever for clustering, 
 
 1. `cluster_selection_epsilon`:
-Applies to merge clusters, so has a lesser effect with eom (seems to interact with cluster size; larger cluster sizes already group widely)
+Applies to merge clusters, so has a lesser effect with eom (seems to interact
+with cluster size; larger cluster sizes already group widely)
 
 
 ------------------------
@@ -134,22 +141,58 @@ was the only I was able to identify) was separate
 
 
 
-Higher cluster sizes seem to yield more balanced clusters, whereas lower counts not only result in many small clusters, lower counts also result in the largest clusters being larger.
+Higher cluster sizes seem to yield more balanced clusters, whereas lower counts
+not only result in many small clusters, lower counts also result in the largest
+clusters being larger.
 
-~~At the higher cluster size that seems more appealing, the cluster *method* (i.e. Excess of Mass versus Leaf) had little effect; Leaf resulted in a bit more, but not much.~~
 
-It's somewhat tempting to look for remote work as a topic. It is represented, which i good, but how *strongly* it should be represented whouldn't really be a motivation here. Instead, it will potentially be a good thing to look for as a trend over time.
+It's somewhat tempting to look for remote work as a topic. It is represented,
+which i good, but how *strongly* it should be represented whouldn't really be a
+motivation here. Instead, it will potentially be a good thing to look for as a
+trend over time.
 
 
 ### representation
-the ngram setting in CountVectorizer only applies to how topics are displayed, not how they are clustered
-Surely the same applies to `reduce_frequent_words` which I want leave on for everything
+the ngram setting in CountVectorizer only applies to how topics are displayed,
+not how they are clustered
+Surely the same applies to `reduce_frequent_words` which I want leave on for
+everything
 
-Add MMR to help clear redundancy, as well, but the effect is not as apparent as `reduce_frequent_words`
+Add MMR to help clear redundancy, as well, but the effect is not as apparent as
+`reduce_frequent_words`
 
 ### Honing clustering
 
-At high min_cluster_size 3000 with 0.1 eps, notable topics are missing, ~~seemingly due to merging. 495bd (ditm_cluster_testing_20262028) is missing "pandemic" but appears to be part of "work remotely, coronavirus, office week"~~ no because 3000 
+At high min_cluster_size 3000 with 0.1 eps, notable topics are missing,
+~~seemingly due to merging. 495bd (ditm_cluster_testing_20262028) is missing
+"pandemic" but appears to be part of "work remotely, coronavirus, office week"~~
+no because 3000 
+### Changes Over Time
+
+## Other Challenges
+
+### Computational Hurdles
+
+Difficulties with memory arose when expanding the corpus with more source
+documents
+
+Clusters seem to motivate a constant, high 
+
+#### Cleaning
+
+Regex
+
+#### Tokenization/Lemmatization
+
+SpaCy
+
+### Composite Design Pattern
+
+Multiple corpora
+
+Testing with CSV to Database
+
+
 
 
 ### Change over time
@@ -174,6 +217,7 @@ alpha0 serves to stop zeros from breaking the math
 
 {% include_relative uml.md %}
 
+## Future of the Project
 
 ## References
 
