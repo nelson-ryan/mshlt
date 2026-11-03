@@ -72,7 +72,7 @@ I also developed a project ot monitor the well-being and health of my cat
 by tracking and plotting her weight and her litter box usage in
 [whiskr](/portfolio/whiskr/), written in R.
 
-I have become an ardently zealoud user of `vim` and `nvim`.
+I have become an ardently zealous user of `vim` and `nvim`.
 
 In the latest two years of this period, my role was nominally that of a
 database administrator, while much of my work was in creating scripts and

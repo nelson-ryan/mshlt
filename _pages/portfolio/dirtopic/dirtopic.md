@@ -129,9 +129,11 @@ and lemmatization&mdash;as a class attribute of the parent class (thus only
 one SpaCy model is loaded).
 
 `Preprocessor.lemmatize()` is defined in the parent class to ensure
-to ensure that the same process is applied to all corpora. It also applies
-a filter of custom stop words, which is defined in `.nlp_filters` of the
-module. 
+to ensure that the same process is applied to all corpora.
+In addition to splitting documents on sentences, tokenizing, lemmatizing,
+and excluding stop words and select NER tags,
+a filter of custom stop words is applied, which is defined in `.nlp_filters`
+of the module. 
 
 There were attempts, prior to my start, to build stop words from email
 senders and recipients, although this added a lot of complexity and was
@@ -155,18 +157,64 @@ vectors, `en_core_web_sm` is used. Motivated by computational performance,
 ```
 
 
-### Modeling
+### BERTopic {% cite grootendorst2022 --file references %}
+
+My very first task&mdash;even before officially starting the internship
+role&mdash;was to become familiar with BERTopic. In was in this capacity that
+I was uniquely qualified to manage this project; that is, through the course
+of the HLT program, I had become sufficiently familar with underlying
+concepts related to those used in BERTopic
+(DBSCAN, vector embeddings, transformer embeddings, machine learning, Tf-Idf)
+to handle the model in an informed manner.
+
+The `bertopic` Python package is built with a number of defaults that can be
+used "out of the box," with the caveat that even some defaults
+(namely UMAP dimensionality-reduction) are prepared in advance and fed to the
+model; this separation was held, whereas the modular components used were
+mostly the BERTopic defaults, while the specific hyperparameters were
+calibrated through testing and assessing the results via `mlflow`.
+
+Below, I discuss the more notable components and the considerations
+made while calibrating them.
 
 #### Sentence embeddings
 
-SentenceTransformer
+The `BERTopic` default for generating sentence embeddings
+is `SentenceTransformers` with the model `all-MiniLM-L6-v2`.
+While I saw no impetus to deviate from this, it was a deliberate decision
+to feed the embedding model the lemmatized form of the documents.
 
-#### HDBSCAN
+The reason for this was empirical. While I had seen it suggested that
+a transformer embedding model, being trained on natural language,
+would more accurately represent the meaning of input documents,
+testing revealed that the output of the `BERTopic` model showed clusters
+that were more focused on sentiment than content. By contrast, using
+lemmatized documents resulted in clear content labels. Thus, we used the
+latter.
+
+`SentenceTransformers` also served to help motivate the decision to split
+the corpus sources into sentence-level documents before embedding
+and clustering. This was an early consideration that I had, based on
+concerns about inconsistent corpus-document size and about
+the semantics of long documents being semantically diluted.
+
+The model `all-MiniLM-L6-v2` has a maximum input token length of 256 tokens,
+where any tokens beyond that would have been silently discarded and lost
+from the model. This would have been especially problematic in the Transcripts
+corpus, where file sizes vastly exceed this. Thus, all documents in the
+model were split on sentences. A natural consequence of this is a much
+greater number of document vectors.
+
+#### UMAP {% cite mhm2020 --file references %}
+
+UMAP is the default algorithm of dimensionality-reduction in `BERTopic`.
+
+
+#### HDBSCAN {% cite malzer2020 --file references %}
 
 Computationally-intensive clustering
 
  - Excluding Probabilities completely eliminated this as a bottleneck
-
 
 ### mlflow "sweep"
 
@@ -250,6 +298,8 @@ Testing with CSV to Database
 
 
 ### Change over time
+
+
 
 The goal is to highlight changes in topic prominence.
 
