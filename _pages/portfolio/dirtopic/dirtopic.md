@@ -88,8 +88,13 @@ I inherited a basic outline of such a model, although I still needed to:
 ### Design
 
 At the time that I began, it was known that the production model would be
-fed from a database, whereas the originally available data was a sample of
-the corpus in CSV format. The course LING 508 (Computational Techniques
+fed from a database holding the corpus. It was also expected that the corpus
+would be expanded to different sources; the original corpus source considered
+was composed of company-internal emails, but there were discussions of also
+incorporating meeting transcripts. At the onset, however, the data available
+was a limited sample of emails in CSV format.
+
+The course LING 508 (Computational Techniques
 for Linguists) in particular was instrumental, as it equipped me to understand
 how to handle the needed separation of concerns in the design.
 
@@ -101,44 +106,60 @@ without affecting the API treatment of the corpus as a whole.
 
 Each `Corpus`, then, has components that can be similarly-readily changed:
 * `Loader`: Specifies the data source and retrieves therefrom
- * `CsvLoader` : 
+ * `CsvLoader`: Reads from a given path and normalizes columns. Email-specific,
+ used in early testing, adaptable if needed.
  * `DbLoader`: Contains the database connection and query, with subclasses to
  define data-source-specific normalization.
-* `Preprocessor` : Performs corpus-type-specific cleaning
-
-<table>
-    <tr>
-        <th rowspan=3><code>Loader</code></th>
-        <td colspan=2><code>CsvLoader</code></td>
-    </tr>
-    <tr>
-        <th rowspan=2><code>DbLoader</code></th>
-        <th><code>EmailDbLoader</code></th>
-    </tr>
-    <tr>
-        <td><code>TranscriptDbLoader</code></td>
-    </tr>
-    <tr>
-        <th rowspan=3><code>Preprocessor</code></th>
-        <td colspan=2><code>EmailPreprocessor</code></td>
-    </tr>
-    <tr>
-        <td colspan=2><code>TranscriptPreprocessor</code></td>
-    </tr>
-</table> <br>
-
-halsdfoj
+* `Preprocessor` : Performs corpus-type-specific cleaning. Performs tokenization/lemmatization.
 
 {% include_relative corpora.md %}
 
-#### Preprocessors
+#### Preprocessing
 
-The `Preprocessor` also defines `lemmatize()`, which is invariant across
-its subclasses, to ensure that the 
+One function of `Preprocessor` is to clean corpus documents of various
+formatting and uninformative text. This is achieved primarily through
+regex, and I inherited much of the email-cleaning regex at the time that I
+began, though I later amended it. Once transcripts were introduced, we were
+fortunate in that they are consistently formatted, which made it
+straightforward to strip it of text signalling interlocutors and of
+the moderator's sections, which are uninformative.
 
-#### Loaders
+The `Preprocessor` also holds a SpaCy pipeline&mdash;used for tokenization
+and lemmatization&mdash;as a class attribute of the parent class (thus only
+one SpaCy model is loaded).
+
+`Preprocessor.lemmatize()` is defined in the parent class to ensure
+to ensure that the same process is applied to all corpora. It also applies
+a filter of custom stop words, which is defined in `.nlp_filters` of the
+module. 
+
+There were attempts, prior to my start, to build stop words from email
+senders and recipients, although this added a lot of complexity and was
+likely redundant with excluding `PERSON` NER tags; thus it was abandoned.
+The custom stop word list remained to mitigate topics forming of common
+and uninformative words.
+
+At my start it had also been decided to exclude `ORG` and `GPE` NER tags.
+While my intuition was that these would be informative for the purposes of
+the model, the filter remained in place until late in development. After
+consulting with the stakeholder and testing the output, I removed this
+exclusion.
+
+Given that the use of SpaCy's model was not dependent on ites pretrained
+vectors, `en_core_web_sm` is used. Motivated by computational performance,
+`parser` is excluded and replaced with `sentencizer`:
+
+```python
+    NLP = spacy.load(config.SPACY_MODEL, exclude = [ "parser" ])
+    NLP.add_pipe("sentencizer")
+```
+
 
 ### Modeling
+
+#### Sentence embeddings
+
+SentenceTransformer
 
 #### HDBSCAN
 
@@ -146,11 +167,6 @@ Computationally-intensive clustering
 
  - Excluding Probabilities completely eliminated this as a bottleneck
 
-#### Sentence embeddings
-
-SentenceTransformer
-
-Doc2Vec? 
 
 ### mlflow "sweep"
 
