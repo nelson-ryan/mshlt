@@ -61,7 +61,7 @@ directly to the clustering component of BERTopic.
 I inherited a basic outline of such a model, although I still needed to:
 
 * Design the project to ensure extensibility and maintainability
-* Assess the appropriateness of BERTopic components
+* Assess the suitability of BERTopic components
 * Calibrate the model
 * Create a prominence-over-time visualization
 
@@ -299,7 +299,8 @@ was introduced. As such, the 2d plot was removed and is not included here.
 A simple bar plot, meanwhile, conveys much of the same information in an
 arguably more-straightforward representation, with minimal cost.
 
-Below is an example of the topic-size distribution from a late test model:
+Below is an example of the topic-size distribution from a late test model.
+For confidentiality, topic labels have been removed from the tooltip.
 
 <iframe data-expand
     src="{{ '/plots/topic_sizes.html' | relative_url }}"
