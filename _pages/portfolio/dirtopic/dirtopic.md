@@ -27,26 +27,6 @@ no inkling of undertaking any projects relating to NLP. I had maintained good
 relations with the company, who was eager to bring me in to serve as the
 primary NLP engineer for the project.
 
- - [x]  What did you do in this project?  
- - [x]  What was the goal, and how did you plan to achieve it?  
- - [ ]  What problems did you encounter, and how did you solve them?  
- - [x]  What libraries or tools did you use?  
-   - [x] BERTopic
-   - [x] SpaCy
-   - [x] HDBSCAN
-   - [x] UMAP
-   - [x] SQLAlchemy
- - [x]  What were you able to apply from past courses?
-   - [x] Design
-   - [x] Vector embeddings
- - [ ]  What did you have to learn that was specific to this project?  
-   - [ ] Fightin' Words, log-odds z
- - [ ]  What was the state at the completion of the project? Are there future
-plans for what your internship host will do with your contributions, or with
-this project more generally?  
-   - [ ] Rolling query periods (reit has a "short memory")
-   - [ ] Streamlit
-
 ## Goals
 
 The goal of the project was to identify the salient topics among a timestamped
@@ -86,7 +66,7 @@ I inherited a basic outline of such a model, although I still needed to:
 * Create a prominence-over-time visualization
 
 
-### Design
+## Corpus
 
 At the time that I began, it was known that the production model would be
 fed from a database holding the corpus. It was also expected that the corpus
@@ -123,7 +103,7 @@ match for content type.
 
 {% include_relative corpora.md %}
 
-#### Preprocessing
+### Preprocessing
 
 One function of `Preprocessor` is to clean corpus documents of various
 formatting and uninformative text. This is achieved primarily through
@@ -178,7 +158,7 @@ than anticipated, which presented memory contraints (setting this
 from 2 to 4 removed about 13% of documents without inviting concern
 for a loss in meaningful documents).
 
-### BERTopic 
+## BERTopic 
 
 My very first task&mdash;even before officially starting the internship
 role&mdash;was to become familiar with BERTopic. In was in this capacity that
@@ -198,7 +178,7 @@ calibrated through testing and assessing the results via `mlflow`.
 Below, I discuss the more notable components and the considerations
 made while calibrating them.
 
-#### Sentence embeddings
+### Sentence embeddings
 
 The `BERTopic` default for generating sentence embeddings
 is `SentenceTransformers` with the model `all-MiniLM-L6-v2`.
@@ -226,7 +206,7 @@ corpus, where file sizes vastly exceed this. Thus, all documents in the
 model were split on sentences. A natural consequence of this is a much
 greater number of document vectors.
 
-#### UMAP
+### UMAP
 
 UMAP {% cite mhm2020 --file references %} is the default algorithm of
 dimensionality-reduction in `BERTopic`, which is necessary because HDBSCAN
@@ -244,7 +224,7 @@ limits. Using PCA initialization avoided this without presenting concerns
 about model performance.
 
 
-#### HDBSCAN
+### HDBSCAN
 
 The clustering algorithm is the means by which documents are grouped into
 semantically-similar clusters, and is thus how topic groups are identified.
@@ -286,7 +266,7 @@ The primary parameters for calibrating HDBSCAN were:
   cluster tree. `"eom"` (Excess of Mass) generally resulted in large, broad
   topics while `"leaf"` kept desirable specificity.
 
-#### Topic Labels
+### Topic Labels
 
 An innovation of BERTopic is c-Tf-Idf, a modification of Tf-Idf that treats
 clusters (topics) as individual documents, thus identifying the words that
@@ -303,106 +283,105 @@ reduce such redundancy, though the effect was not as apparent as
 `reduce_frequent_words`. A low-stakes change, different `diversity` values
 were not deeply explored.
 
-### mlflow "sweep"
+## Visualization
 
-Once the pipeline design was established and flowing into the model,
-it became possible to begin reasonably tuning the metrics for the
-BERTopic model.
-The parameters explored were:
+### Clusters
 
-1. `min_cluster_size`:
-The primary lever for clustering, 
+In early stages of the project, the 2-dimensional plot provided by
+`BERTopic.visualize_documents()` was useful in demonstrating to the
+stakeholder the effects of HDBSCAN clustering.
+As the project progressed and these effect were already clear,
+the computational and time cost of
+an additional UMAP reduction to 2 dimensions outweighed any benefit.
+This became especially true after the time visualization, discussed below,
+was introduced. As such, the 2d plot was removed and is not included here.
 
-1. `cluster_selection_epsilon`:
-Applies to merge clusters, so has a lesser effect with eom (seems to interact
-with cluster size; larger cluster sizes already group widely)
+A simple bar plot, meanwhile, conveys much of the same information in an
+arguably more-straightforward representation, with minimal cost.
 
+Below is an example of the topic-size distribution from a late test model:
 
-------------------------
-There's a nice example of the impact of epsilon with student housing.
-A run with n*.0004 min_cluster_size, leaf cluster_method, and 0.1 epsilon
-had a "student housing" cluster that was the largest topic there.
-Meanwhile, the run that differed only in having 0.0 espilon had the student
-housing cluster much lower, but related topics (granted, one related to "campus"
-was the only I was able to identify) was separate
+<iframe data-expand
+    src="{{ '/plots/topic_sizes.html' | relative_url }}"
+    title="Topic sizes bar plot"
+    width="100%" height="350" style="border: 0" loading="lazy"
+></iframe>
 
-------------------------
+### Topics over time
 
+Aside from the topic model itself, the project had the goal of presenting
+how these topics become more or less prominent over time.
 
+While `BERTopic` includes a `topics_over_time` visualization,
+it is not well-suited to this poject.
+It primarily concerns how the words used within a given topic may change
+over time, which is not a concern here.
+Meanwhile, the included visualization plots raw frequency,
+which is problematic because large topics dominate.
 
-Higher cluster sizes seem to yield more balanced clusters, whereas lower counts
-not only result in many small clusters, lower counts also result in the largest
-clusters being larger.
+Much to my begrudging chagrin&mdash;but at the encouragement of my
+employer&mdash; the superpowered search-engine known as Claude produced a
+suggestion for an alternative: to borrow from
+{% cite mcq2008 --file references %}
+to use a log-odds ratio with an informative Dirichlet prior.
+I thus reviewed the paper and the appropriateness of the application of
+this method to the goals of the project. Claude produced this
+calculation and the visualization.
 
+While the *Fightin' Words* paper concerned identifying words' prominence
+between separate corpora, this adaptation of that method compares
+a topic's share in a period to its own baseline of *k* periods.
+Comparing a topic's share rather than raw counts helps to
+mitigate the effect of quiet periods, while the comparison of a topic
+to itself helps to represent that topic's own change.
 
-It's somewhat tempting to look for remote work as a topic. It is represented,
-which i good, but how *strongly* it should be represented whouldn't really be a
-motivation here. Instead, it will potentially be a good thing to look for as a
-trend over time.
+Because the share is relative to the entire corpus in the same period,
+drops in other topics could result in an apparent increase in a given topic,
+and vice-versa.
 
+The Monroe et al. calculation produces a *z*-score for each topic's share
+relative to its baseline. To determine which topics are flagged,
+`ditm.viz.topic_changes` (which stands alone as a product of Claude)
+sets a threshold by generating `n_perm` random shuffles of topic labels and
+keeping the highest *z* per permutation, setting the threshold at the `level`
+quantile of those highest random scores.
 
-### Honing clustering
+Then those flagged topic cells are plotted according to the strength of their
+log-odds ratio (in either direction; red indicates a rise and blue indicates
+a fall), resulting in a plot representing topic prominence over time.
 
-At high min_cluster_size 3000 with 0.1 eps, notable topics are missing,
-~~seemingly due to merging. 495bd (ditm_cluster_testing_20262028) is missing
-"pandemic" but appears to be part of "work remotely, coronavirus, office week"~~
-no because 3000 
+Below is a sample timescale visualization. For compactness, only the top
+20 topic changes are shown. For confidentiality, topic labels have been
+removed; however, I am at liberty to highlight a topic whose prominence
+was expected and served as an indication of the visualization working as
+expected: The top rows, seeing a sharp increase in prominence in early 2020,
+represent topics relating to the pandemic, vaccination, and remote work.
 
-### Changes Over Time
+<iframe data-expand
+    src="{{ '/plots/timeviz.html' | relative_url }}"
+    title="Topic prominence over time heatmap"
+    width="100%" height="350" style="border: 0" loading="lazy"
+></iframe>
 
 ## Other Challenges
 
 ### Computational Hurdles
 
+Computational limitations characterized the main difficulties during the
+course of the project, though this did not prove insurmountable.
+
 Difficulties with memory arose when expanding the corpus with more source
 documents
 
-UMAP `init = "pca"`
-
-Clusters seem to motivate a constant, high 
-
-#### Cleaning
-
-Regex
-
-#### Tokenization/Lemmatization
-
-SpaCy
-
-### Composite Design Pattern
-
-Multiple corpora
-
-Testing with CSV to Database
-
-
-
-
-### Change over time
-
-
-
-The goal is to highlight changes in topic prominence.
-
-{% cite mcq2008 --file references %};
-
-
-The temporal-change information touted by BERTopic primarily concerns how the
-words used within a given topic may change over time.
-Meanwhile, the visualization plots frequency over time.
-Terminological changes over time are not easily represented visually, but BERTopic
-adds this as on-hover displays in the visualization that it provides.
-
-For our purposes, this is likely overkill, doing a lot of work that we wouldn't use.
-(Side note: There may well be potential for it, but **baby steps**)
-
-Using frequency&mdash;or *relative* frequency&mdash;over time can be done more directly. Although--- the deeper html features are 
-
-alpha0 serves to stop zeros from breaking the math
 
 {% include_relative uml.md %}
 
 ## Future of the Project
+
+The state of the project at the time of the conclusion of my internship
+
+Streamlit
+
 
 ## References
 
