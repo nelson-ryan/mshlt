@@ -27,16 +27,16 @@ no inkling of undertaking any projects relating to NLP. I had maintained good
 relations with the company, who was eager to bring me in to serve as the
 primary NLP engineer for the project.
 
- - [ ]  What did you do in this project?  
- - [ ]  What was the goal, and how did you plan to achieve it?  
+ - [x]  What did you do in this project?  
+ - [x]  What was the goal, and how did you plan to achieve it?  
  - [ ]  What problems did you encounter, and how did you solve them?  
- - [ ]  What libraries or tools did you use?  
+ - [x]  What libraries or tools did you use?  
    - [x] BERTopic
    - [x] SpaCy
    - [x] HDBSCAN
    - [x] UMAP
    - [x] SQLAlchemy
- - [ ]  What were you able to apply from past courses?
+ - [x]  What were you able to apply from past courses?
    - [x] Design
    - [x] Vector embeddings
  - [ ]  What did you have to learn that was specific to this project?  
@@ -69,12 +69,13 @@ Additionally, the project needed to be:
 ## Approach
 
 At the time that I joined the project, the state-of-the-art
-[BERTopic](https://maartengr.github.io/BERTopic/index.html) had already
-been selected as the basis of the model.
+[BERTopic](https://maartengr.github.io/BERTopic/index.html)
+{% cite grootendorst2022 --file references %}
+had already been selected as the basis of the model.
 While BERTopic itself had been unfamiliar to me at the time that I began,
 my prior experience with vector clustering using
 DBSCAN&mdash;in [a project](/portfolio/convector)
-that grew as part of LING 582 (Advanced Statistical NLP)&mdash;ended itself
+that grew as part of LING 582 (Advanced Statistical NLP)&mdash;lended itself
 directly to the clustering component of BERTopic.
 
 I inherited a basic outline of such a model, although I still needed to:
@@ -106,11 +107,18 @@ without affecting the API treatment of the corpus as a whole.
 
 Each `Corpus`, then, has components that can be similarly-readily changed:
 * `Loader`: Specifies the data source and retrieves therefrom
- * `CsvLoader`: Reads from a given path and normalizes columns. Email-specific,
+  * `CsvLoader`: Reads from a given path and normalizes columns. Email-specific,
  used in early testing, adaptable if needed.
- * `DbLoader`: Contains the database connection and query, with subclasses to
- define data-source-specific normalization.
+  * `DbLoader`: Contains the SQLAlchemy connection and query, with subclasses to
+ define relevant tables and data-source-specific normalization.
+     * `EmailDbLoader`
+     * `TranscriptDbLoader`
 * `Preprocessor` : Performs corpus-type-specific cleaning. Performs tokenization/lemmatization.
+  * `EmailPreprocessor`
+  * `TranscriptPreprocessor`
+
+The `Corpus` contains a check to ensure the `Loader` and `Preprocessor`
+match for content type.
 
 {% include_relative corpora.md %}
 
@@ -157,7 +165,7 @@ vectors, `en_core_web_sm` is used. Motivated by computational performance,
 ```
 
 
-### BERTopic {% cite grootendorst2022 --file references %}
+### BERTopic 
 
 My very first task&mdash;even before officially starting the internship
 role&mdash;was to become familiar with BERTopic. In was in this capacity that
@@ -205,12 +213,14 @@ corpus, where file sizes vastly exceed this. Thus, all documents in the
 model were split on sentences. A natural consequence of this is a much
 greater number of document vectors.
 
-#### UMAP {% cite mhm2020 --file references %}
+#### UMAP
 
-UMAP is the default algorithm of dimensionality-reduction in `BERTopic`.
+UMAP {% cite mhm2020 --file references %} is the default algorithm of
+dimensionality-reduction in `BERTopic`.
 
 
-#### HDBSCAN {% cite malzer2020 --file references %}
+#### HDBSCAN
+{% cite malzer2020 --file references %}
 
 Computationally-intensive clustering
 
