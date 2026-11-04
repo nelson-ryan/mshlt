@@ -18,8 +18,6 @@ I think I have spring fever.
 
 # <a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} <code>{{ page.title }}</code></a>
 
-## Project description
-
 NYT Games Connections is a daily puzzle that presents the user with 16
 items—generally individual words or short phrases—on 16 "cards" that the user is
 challenged to group into four categories of four cards according to unspecified

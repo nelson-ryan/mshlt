@@ -68,7 +68,7 @@ In a similar spirit, I undertook personal programming projects, including
 [an endeavor to retrieve and parse](/porfolio/asofterworld/) the content of the
 concluded webcomic-adjacent art project&mdash;with which I have no
 affiiation&mdash;[A Softer World](https://asofterworld.com/).
-I also developed a project ot monitor the well-being and health of my cat
+I also developed a project to monitor the well-being and health of my cat
 by tracking and plotting her weight and her litter box usage in
 [whiskr](/portfolio/whiskr/), written in R.
 

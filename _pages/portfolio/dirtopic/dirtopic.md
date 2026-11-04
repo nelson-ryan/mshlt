@@ -128,7 +128,7 @@ The `Preprocessor` also holds a SpaCy pipeline&mdash;used for tokenization
 and lemmatization&mdash;as a class attribute of the parent class (thus only
 one SpaCy model is loaded).
 
-`Preprocessor.lemmatize()` is defined in the parent class to ensure
+`Preprocessor.lemmatize()` is defined in the parent class
 to ensure that the same process is applied to all corpora.
 In addition to splitting documents on sentences, tokenizing, lemmatizing,
 and excluding stop words and select NER tags,
