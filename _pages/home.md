@@ -64,6 +64,8 @@ also leveraged R for some projects. In later positions I began moving to
 Python, a bit of JavaScript in one role, and I held a position at a company
 where requirements were such that I used SQL and Powershell exclusively.
 
+I have become an ardently zealous user of (Neo)vim.
+
 In a similar spirit, I undertook personal programming projects, including
 [an endeavor to retrieve and parse](/porfolio/asofterworld/) the content of the
 concluded webcomic-adjacent art project&mdash;with which I have no
@@ -71,8 +73,6 @@ affiiation&mdash;[A Softer World](https://asofterworld.com/).
 I also developed a project to monitor the well-being and health of my cat
 by tracking and plotting her weight and her litter box usage in
 [whiskr](/portfolio/whiskr/), written in R.
-
-I have become an ardently zealous user of `vim` and `nvim`.
 
 In the latest two years of this period, my role was nominally that of a
 database administrator, while much of my work was in creating scripts and

@@ -106,14 +106,15 @@ as well as allowing for additional corpora to be included in the composite
 without affecting the API treatment of the corpus as a whole.
 
 Each `Corpus`, then, has components that can be similarly-readily changed:
-* `Loader`: Specifies the data source and retrieves therefrom
+* `Loader`: Abstract Class. Specifies the data source and retrieves therefrom
   * `CsvLoader`: Reads from a given path and normalizes columns. Email-specific,
  used in early testing, adaptable if needed.
-  * `DbLoader`: Contains the SQLAlchemy connection and query, with subclasses to
- define relevant tables and data-source-specific normalization.
+  * `DbLoader`: Abstract Class. Contains the SQLAlchemy connection and query,
+with subclasses to define relevant tables and data-source-specific normalization.
      * `EmailDbLoader`
      * `TranscriptDbLoader`
-* `Preprocessor` : Performs corpus-type-specific cleaning. Performs tokenization/lemmatization.
+* `Preprocessor` : Abstract Class. Performs corpus-type-specific cleaning.
+Performs tokenization/lemmatization.
   * `EmailPreprocessor`
   * `TranscriptPreprocessor`
 
@@ -149,9 +150,10 @@ likely redundant with excluding `PERSON` NER tags; thus it was abandoned.
 The custom stop word list remained to mitigate topics forming of common
 and uninformative words.
 
-At my start it had also been decided to exclude `ORG` and `GPE` NER tags.
-While my intuition was that these would be informative for the purposes of
-the model, the filter remained in place until late in development. After
+At my start it had also been decided, somewhat arbitrarily,
+to exclude `ORG` and `GPE` NER tags.
+While my intuition was that these would be informative for the model's purpose,
+the filter remained in place until late in development. After
 consulting with the stakeholder and testing the output, I removed this
 exclusion.
 
@@ -164,6 +166,17 @@ vectors, `en_core_web_sm` is used. Motivated by computational performance,
     NLP.add_pipe("sentencizer")
 ```
 
+After lemmatization, the `Corpus` also has a `min_tokens` parameter, which
+filters documents below a certain threshold,
+thereby excluding very short documents whose vectors may be saturated by
+a single token (when set to 2). Under consideration that emails tend to
+be comprised of short messages, this was kept low (2).
+The transcripts' `min_tokens` was set a bit higher,
+both due to consideration that spoken sentences in a formal setting would
+be less constrained and due to the transcripts corpus being far larger
+than anticipated, which presented memory contraints (setting this
+from 2 to 4 removed about 13% of documents without inviting concern
+for a loss in meaningful documents).
 
 ### BERTopic 
 
@@ -216,15 +229,79 @@ greater number of document vectors.
 #### UMAP
 
 UMAP {% cite mhm2020 --file references %} is the default algorithm of
-dimensionality-reduction in `BERTopic`.
+dimensionality-reduction in `BERTopic`, which is necessary because HDBSCAN
+is adversely affected by the curse of dimensionality, familiar to me from
+my exposure thereto in INFO 521 (Machine Learning), and `all-MiniLM-L6-v2` 
+outputs vectors of dimensionality 384.
+
+We settled on UMAP's hyperparameters via experimentation and subjective
+evaluation with `mlflfow`.
+
+One noteworthy change was to set UMAP's default spectral initialization to PCA. 
+This was motivated by memory limitations after introducing the sizable
+transcripts corpus, leading to UMAP's spectral eigen-decomposition met memory
+limits. Using PCA initialization avoided this without presenting concerns
+about model performance.
 
 
 #### HDBSCAN
-{% cite malzer2020 --file references %}
 
-Computationally-intensive clustering
+The clustering algorithm is the means by which documents are grouped into
+semantically-similar clusters, and is thus how topic groups are identified.
+BERTopic uses HDBSCAN {% cite malzer2020 --file references %}
+by default, due to its ability to handle clusters of varying densities.
 
- - Excluding Probabilities completely eliminated this as a bottleneck
+At the onset, clustering presented a major computational bottleneck;
+a single run&mdash;on the original small corpus sample without splitting
+documents on sentences&mdash; took well over 24 hours on our hardware.
+This bottleneck was enirely eliminated by setting `HDBSCAN`'s `prediction_data`
+and `BERTopic`'s `calculate_probabilities`
+(which is dependent on the former) to `False`.
+These were originally included as motivated by the stakeholder's curiosity,
+but unneeded for the final model.
+
+The primary parameters for calibrating HDBSCAN were:
+
+  * `min_cluster_size`: The intuitive parameter, sets the minimum size of a
+  final cluster. A major lever in the resulting clusters, we tested a number 
+  of possible values and experimented with setting it as a proportion of
+  corpus size. Generally, larger `min_cluster_size` resulted in more
+  attractive topics, but there was a ceiling that, when exceeded, led to
+  crashes from memory limits. The cause of this was not `min_cluster_size`
+  itself, but the fact that `min_samples` defaults to the value of
+  `min_cluster_size`, leading to an excess of memory usage when building its
+  neighbor array.
+
+  * `min_samples`: The minimum size of a core point. After raising
+  `min_cluster_size` and keeping this parameter low, memory concerns were
+  mitigated while producing reasonably topic clusters.
+
+  * `cluster_selection_epsilon`: A setting that allows merging of cluster
+  regions, this served to mitigate overly-granular clusters when
+  `min_cluster_size` was relatively small. After switching to a high
+  `min_cluster_size` and low `min_samples`, values higher than 0.0 resulted
+  in topics that were too general.
+
+  * `cluster_selection_method`: Dictates treatment of HDBSCAN's hierarchical
+  cluster tree. `"eom"` (Excess of Mass) generally resulted in large, broad
+  topics while `"leaf"` kept desirable specificity.
+
+#### Topic Labels
+
+An innovation of BERTopic is c-Tf-Idf, a modification of Tf-Idf that treats
+clusters (topics) as individual documents, thus identifying the words that
+most characterize those topics in relatoin to others.
+
+The only modification to defaults here was to set
+`reduce_frequent_words`, which, as the name implies, lessens the prominence
+of words that appear commonly throughout the corpus but are not stop words.
+This had a favorable affect on the labels generated.
+
+Similarly, many labels ended up with some redundancy.
+Adding Maximal Marginal Relevance as a Representation Model helped to
+reduce such redundancy, though the effect was not as apparent as
+`reduce_frequent_words`. A low-stakes change, different `diversity` values
+were not deeply explored.
 
 ### mlflow "sweep"
 
@@ -264,21 +341,13 @@ motivation here. Instead, it will potentially be a good thing to look for as a
 trend over time.
 
 
-### representation
-the ngram setting in CountVectorizer only applies to how topics are displayed,
-not how they are clustered
-Surely the same applies to `reduce_frequent_words` which I want leave on for
-everything
-
-Add MMR to help clear redundancy, as well, but the effect is not as apparent as
-`reduce_frequent_words`
-
 ### Honing clustering
 
 At high min_cluster_size 3000 with 0.1 eps, notable topics are missing,
 ~~seemingly due to merging. 495bd (ditm_cluster_testing_20262028) is missing
 "pandemic" but appears to be part of "work remotely, coronavirus, office week"~~
 no because 3000 
+
 ### Changes Over Time
 
 ## Other Challenges
@@ -287,6 +356,8 @@ no because 3000
 
 Difficulties with memory arose when expanding the corpus with more source
 documents
+
+UMAP `init = "pca"`
 
 Clusters seem to motivate a constant, high 
 
