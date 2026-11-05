@@ -263,11 +263,7 @@ The primary parameters for calibrating HDBSCAN were:
   final cluster and is a major lever in the resulting clusters. We tested a
   number of possible values and experimented with setting it as a proportion of
   corpus size. Generally, larger `min_cluster_size` resulted in more
-  attractive topics, but there was a ceiling that, when exceeded, led to
-  crashes from memory limits. The cause of this was not `min_cluster_size`
-  itself, but the fact that `min_samples` defaults to the value of
-  `min_cluster_size`, leading to an excess of memory usage when building its
-  neighbor array.
+  attractive topics.
 
   * `min_samples`: The minimum number of neighbors to constitute a core point.
   After raising `min_cluster_size` and keeping this parameter low,
