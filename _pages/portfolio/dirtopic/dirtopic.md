@@ -23,8 +23,9 @@ That was rhetorical. We already know.
 
 I undertook this project during my internship in 2026 at the very company that 
 I had left before beginning the HLT program, at which time the company had
-no inkling of undertaking any projects relating to NLP. I had maintained good
-relations with the company, who was eager to bring me in to serve as the
+no inkling of undertaking any projects relating to NLP or language modeling.
+I had maintained good relations with the company,
+who was eager to bring me in to serve as the
 primary NLP engineer for the project.
 
 ## Goals
@@ -44,7 +45,7 @@ Additionally, the project needed to be:
 
 * Scalable to new corpora that may be differently formatted  
 * Maintainable and extensible
-* Accessible by the audience of non-technical users
+* Accessible by the lay end-user audience
 
 ## Approach
 
@@ -65,6 +66,9 @@ I inherited a basic outline of such a model, although I still needed to:
 * Calibrate the model
 * Create a prominence-over-time visualization
 
+While I was the expert in the room&mdash;so to speak&mdash;on language modeling,
+I met regularly with team members and stakeholders
+(daily and weekly, respectively) to consult on the progress of the project.
 
 ## Corpus
 
@@ -102,6 +106,8 @@ The `Corpus` contains a check to ensure the `Loader` and `Preprocessor`
 match for content type.
 
 {% include_relative corpora.md %}
+
+A more exhaustive UML diagram is provided at the bottom of this page.
 
 ### Preprocessing
 
@@ -183,15 +189,16 @@ made while calibrating them.
 The `BERTopic` default for generating sentence embeddings
 is `SentenceTransformers` with the model `all-MiniLM-L6-v2`.
 While I saw no impetus to deviate from this, it was a deliberate decision
-to feed the embedding model the lemmatized form of the documents.
+to feed the embedding model the lemmatized form of the documents
+rather than the unaltered text.
 
 The reason for this was empirical. While I had seen it suggested that
 a transformer embedding model, being trained on natural language,
-would more accurately represent the meaning of input documents,
+would more accurately represent the meaning of the original documents,
 testing revealed that the output of the `BERTopic` model showed clusters
 that were more focused on sentiment than content. By contrast, using
 lemmatized documents resulted in clear content labels. Thus, we used the
-latter.
+latter because it was more suitable to our needs.
 
 `SentenceTransformers` also served to help motivate the decision to split
 the corpus sources into sentence-level documents before embedding
@@ -314,7 +321,7 @@ Aside from the topic model itself, the project had the goal of presenting
 how these topics become more or less prominent over time.
 
 While `BERTopic` includes a `topics_over_time` visualization,
-it is not well-suited to this poject.
+it is not well-suited to this project.
 It primarily concerns how the words used within a given topic may change
 over time, which is not a concern here.
 Meanwhile, the included visualization plots raw frequency,
@@ -374,14 +381,16 @@ course of the project, though this did not prove insurmountable.
 Difficulties with memory arose when expanding the corpus with more source
 documents
 
-
-{% include_relative uml.md %}
+The discovery of setting a low `min_samples` was a happy accident while
+trying to force errors to validate error-handling.
 
 ## Future of the Project
 
 The state of the project at the time of the conclusion of my internship
 
 Streamlit
+
+{% include_relative uml.md %}
 
 
 ## References
