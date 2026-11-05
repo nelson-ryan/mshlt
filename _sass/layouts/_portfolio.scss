@@ -88,7 +88,8 @@ div.highlighter-rouge {
 }
 
 // Code block — editorial frame with caption, mirrors banner-frame
-.code-frame {
+.code-frame,
+.plot-frame {
   margin: var(--space-8) 0;
   border-radius: var(--radius-xl);
   overflow: hidden;
@@ -109,6 +110,10 @@ div.highlighter-rouge {
     padding-bottom: var(--space-2);
   }
 
+  iframe {
+    display: block;
+  }
+
   .code-caption {
     padding: var(--space-3) var(--space-4);
     font-size: 0.75rem;
@@ -127,6 +132,19 @@ div.highlighter-rouge {
     border-radius: 0;
     box-shadow: none;
     background-color: transparent;
+    margin: 0;
+  }
+
+}
+
+// Expand button floats over the plot; Plotly's toolbar holds the top-right
+.plot-frame {
+  position: relative;
+
+  .lightbox-btn {
+    position: absolute;
+    bottom: var(--space-2);
+    right: var(--space-2);
     margin: 0;
   }
 }

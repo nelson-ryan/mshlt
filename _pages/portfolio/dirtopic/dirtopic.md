@@ -309,11 +309,13 @@ arguably more-straightforward representation, with minimal cost.
 Below is an example of the topic-size distribution from a late test model.
 For confidentiality, topic labels have been removed from the tooltip.
 
+<div class="plot-frame" markdown="0">
 <iframe data-expand
     src="{{ '/plots/topic_sizes.html' | relative_url }}"
     title="Topic sizes bar plot"
-    width="100%" height="350" style="border: 0" loading="lazy"
+    width="100%" height="350" loading="lazy"
 ></iframe>
+</div>
 
 ### Topics over time
 
@@ -365,11 +367,13 @@ was expected and served as an indication of the visualization working as
 expected: The top rows, seeing a sharp increase in prominence in early 2020,
 represent topics relating to the pandemic, vaccination, and remote work.
 
+<div class="plot-frame" markdown="0">
 <iframe data-expand
     src="{{ '/plots/timeviz.html' | relative_url }}"
     title="Topic prominence over time heatmap"
-    width="100%" height="350" style="border: 0" loading="lazy"
+    width="100%" height="350" loading="lazy"
 ></iframe>
+</div>
 
 ## Other Challenges
 
