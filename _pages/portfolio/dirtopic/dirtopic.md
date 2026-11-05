@@ -158,9 +158,9 @@ filters documents below a certain threshold,
 thereby excluding very short documents whose vectors may be saturated by
 a single token (when set to 2). Under consideration that emails tend to
 be comprised of short messages, this was kept low.
-The transcripts' corpus' `min_tokens` was set a bit higher,
+The transcript corpus' `min_tokens` was set a bit higher,
 both due to consideration that spoken sentences in a formal setting would
-be less constrained and due to the transcripts corpus being far larger
+be less constrained and due to the transcript corpus being far larger
 than anticipated, which presented memory constraints (setting this
 from 2 to 4 removed about 13% of documents without inviting concern
 for a loss in meaningful documents).
@@ -178,19 +178,19 @@ to handle the model in an informed manner.
 The `bertopic` Python package is built with a number of defaults that can be
 used "out of the box," with the caveat that even some defaults
 (namely UMAP dimensionality-reduction) are prepared in advance and fed to the
-model. This separation was held, whereas the modular components used were
-mostly the `bertopic` defaults.
+model. This separation was held, whereas we mostly kept the BERTopic
+default algorithms.
 
 To facilitate tuning hyperparameters of the model,
 I used `mlflow` to track metrics and output from parameter sweeps.
 The metric of evaluation was subjective review of the topics' labels,
 distribution, and representation in output plots,
 discussed [below](#visualization).
-I have previous experience with `wandb` (Weights and Biases) a useful tool
+I have previous experience with `wandb` (Weights and Biases), a useful tool
 in running sweeps for neural networks; here, I determined `mlflow` offers
 similar utility suited to this project.
 
-In the next section, I discuss the more notable components and the
+Below, I discuss the more notable components and the
 considerations made while calibrating them.
 
 ### Sentence embeddings
@@ -225,10 +225,9 @@ greater number of document vectors.
 ### UMAP
 
 UMAP {% cite mhm2020 --file references %} is the default algorithm of
-dimensionality-reduction in BERTopic, which is necessary because HDBSCAN
-is adversely affected by the curse of dimensionality, familiar to me from
-my exposure thereto in INFO 521 (Machine Learning), and `all-MiniLM-L6-v2` 
-outputs vectors of dimensionality 384.
+dimensionality-reduction in BERTopic, a necessary step because HDBSCAN
+is adversely affected by the curse of dimensionality
+while `all-MiniLM-L6-v2` outputs vectors of dimensionality 384.
 
 We settled on UMAP's hyperparameters via experimentation and subjective
 evaluation with `mlflow`.
@@ -236,7 +235,7 @@ evaluation with `mlflow`.
 One noteworthy change was to set UMAP's initialization to PCA, from the
 default spectral initialization.
 This was motivated by memory limitations after introducing the sizable
-transcripts corpus, leading to UMAP's spectral eigen-decomposition meeting
+transcript corpus, leading to UMAP's spectral eigen-decomposition meeting
 memory limits. Using PCA initialization avoided this without presenting
 adverse effects on model performance.
 
@@ -255,7 +254,7 @@ This bottleneck was entirely eliminated by setting `HDBSCAN`'s `prediction_data`
 and `BERTopic`'s `calculate_probabilities`
 (which is dependent on the former) to `False`.
 These were originally included as motivated by the stakeholder's curiosity,
-but unneeded for the final model.
+but were unneeded for the final model.
 
 The primary parameters for calibrating HDBSCAN were:
 
@@ -265,7 +264,10 @@ The primary parameters for calibrating HDBSCAN were:
   corpus size. Generally, larger `min_cluster_size` resulted in more
   attractive topics.
 
-  * `min_samples`: The minimum number of neighbors to constitute a core point.
+  * `min_samples`: The minimum number of neighbors to constitute a core point,
+  defaults to the value of `min_cluster_size`.
+  High values resulted in an excess of memory usage when building the
+  neighbor array.
   After raising `min_cluster_size` and keeping this parameter low,
   memory concerns were mitigated while producing reasonable topic clusters.
 
@@ -281,7 +283,7 @@ The primary parameters for calibrating HDBSCAN were:
 
 ### Topic Labels
 
-An innovation of BERTopic is c-TF-IDF (class-based-TF-IDF),
+An innovation of BERTopic is c-TF-IDF (class-based TF-IDF),
 a modification of TF-IDF that treats clusters (topics) as individual documents,
 thus identifying the words that
 most characterize those topics in relation to others.
@@ -291,7 +293,7 @@ The only modification to defaults here was to set
 of words that appear commonly throughout the corpus but are not stop words.
 This had a favorable effect on the labels generated.
 
-Similarly, many labels ended up with some redundancy.
+Additionally, many labels ended up with some redundancy.
 Adding Maximal Marginal Relevance as a Representation Model helped to
 reduce such redundancy, though the effect was not as apparent as
 `reduce_frequent_words`. As different `diversity` values are low-stakes,
@@ -308,7 +310,8 @@ As the project progressed and these effects were already clear,
 the computational and time cost of
 an additional UMAP reduction to 2 dimensions outweighed any benefit.
 This became especially true after the time visualization, discussed below,
-was introduced. As such, the 2d plot was removed and is not included here.
+was introduced.
+As such, the 2-dimensional plot was removed and is not included here.
 
 A simple bar plot, meanwhile, conveys much of the same information in an
 arguably more straightforward representation, with minimal cost.
@@ -340,7 +343,8 @@ which is problematic because large topics dominate.
 Much to my begrudging chagrin&mdash;but at the encouragement of my
 employer&mdash;the superpowered search-engine known as Claude produced a
 suggestion for an alternative: to borrow from
-{% cite mcq2008 --file references %}
+[Monroe et al. (2008)](#mcq2008)
+{% nocite mcq2008 --file references %}
 to use a log-odds ratio with an informative Dirichlet prior.
 I thus reviewed the paper and the appropriateness of the application of
 this method to the goals of the project. Claude produced this
@@ -362,8 +366,8 @@ The Monroe et al. calculation produces a *z*-score for each topic's share
 relative to its baseline. To determine which topics are flagged,
 `ditm.viz.topic_changes` (which stands alone as a product of Claude)
 sets a threshold by generating `n_perm` random shuffles of topic labels and
-keeping the highest *z* per permutation, setting the threshold at the `level`
-quantile of those highest random scores.
+keeping the most extreme |*z*| per permutation, setting the threshold at the
+`level` quantile of those highest random scores.
 
 Then those flagged topic cells are plotted according to the strength of their
 log-odds ratio (in either direction; red indicates a rise and blue indicates
@@ -456,7 +460,7 @@ allow for a more interactive means for users to inspect the topics.
 Regardless of the platform, the future goal is to provide a means to quickly
 and easily view specific source documents that comprise the topics.
 
-To this end (and regardless of the platform), I built the corpus pipeline
+To this end, I built the corpus pipeline
 to return primary keys from the database, such that original full documents
 may be directly queried from the database, as well as returning the
 cleaned-but-unlemmatized sentence-level documents that comprise topics.
