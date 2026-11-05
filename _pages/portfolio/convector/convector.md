@@ -16,17 +16,39 @@ I think I have spring fever.
 </div>
 
 
-# <a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} <code>{{ page.title }}</code></a>
+# <a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} <code>{{ page.title }}</code></a><br><small><small>Looking for Connections in All the Wrong Places</small></small>
 
-NYT Games Connections is a daily puzzle that presents the user with 16
+The concept for this project began in a very basic form as part of
+LING 508 (Computational Techniques for Linguists), later becoming a bit more
+developed as a project for LING 582 (Advanced Statistical NLP).
+
+## Goal and Background
+
+At its heart, the core goal of the project is to create an automated solver
+for the New York Times Games Connections puzzle.
+
+Connections is a daily puzzle that presents the user with 16
 items—generally individual words or short phrases—on 16 "cards" that the user is
 challenged to group into four categories of four cards according to unspecified
 (until after solving) commonalities within each category.
 Most commonly, said commonalities are semantic, often specifically words that
 appear within some given context.
-Because the words are often deliberately chosen for their ambiguity,
-word-disambiguation is a core part of the puzzle.
 
+The words presented are ofen deliberately chosen for their ambiguity,
+providing misdirection as part of the challenge.
+As such, word-disambiguation is a core part of the puzzle.
+
+### <code style="color: var(--text-primary)">connector</code>
+
+[{% include icon.html name="github" %}
+The original form of the project]({{ site.links.github }}/connector)
+was fairly simplistic.
+It retrieved puzzle information directly from NYT Games 
+
+Shortcomings
+
+ - Straight up didn't work
+ - 
 
 Meanwhile, {% cite thurnbauer2023 --file references %}
 present a method of unsupervised
@@ -105,42 +127,32 @@ while this is an intended categorization, the inclusion of 'golf' (a Volkswagen
 model) is reasonable. Similarly, 'lima' and 'pinto' are near, being names of
 beans.
 
-```
-fiesta                     mustang
-'bronco'     0.9103        'bronco'     0.9485
-'golf'       0.9020        'bravo'      0.8688
-'bravo'      0.8757        'fiesta'     0.8560
-
-lima                       bronco
-'pinto'      0.99447       'mustang'    0.9485
-'navy'       0.9251        'fiesta'     0.9103
-'elephant'   0.9120        'golf'       0.8989
-
-pinto                      elephant
-'lima'       0.9944        'navy'       0.9697
-'navy'       0.9188        'lima'       0.9120
-'elephant'   0.9109        'pinto'      0.9109
-
-infinity                   kiddie
-'bravo'      0.9410        'elephant'   0.8395
-'vacuum'     0.9030        'mustang'    0.8335
-'pinto'      0.8841        'bronco'     0.8305
-
-kidney                     bravo
-'vacuum'     0.8478        'infinity'   0.9410
-'elephant'   0.7948        'pinto'      0.8906
-'infinity'   0.7898        'fiesta'     0.8757
-
-delta                      golf
-'elephant'   0.8671        'fiesta'     0.9020
-'navy'       0.8549        'bronco'     0.8989
-'mustang'    0.8531        'mustang'    0.8386
-
-navy                       vacuum
-'elephant'   0.9697        'infinity'   0.9030
-'lima'       0.9251        'bronco'     0.8938
-'pinto'      0.9188        'kidney'     0.8478
-```
+<table>
+  <tbody>
+    <tr><th colspan="2" scope="colgroup">fiesta</th><th colspan="2" scope="colgroup">mustang</th><th colspan="2" scope="colgroup">pinto</th><th colspan="2" scope="colgroup">bronco</th></tr>
+    <tr><td>bronco</td><td>0.9103</td><td>bronco</td><td>0.9485</td><td>lima</td><td>0.9944</td><td>mustang</td><td>0.9485</td></tr>
+    <tr><td>golf</td><td>0.9020</td><td>bravo</td><td>0.8688</td><td>navy</td><td>0.9188</td><td>fiesta</td><td>0.9103</td></tr>
+    <tr><td>bravo</td><td>0.8757</td><td>fiesta</td><td>0.8560</td><td>elephant</td><td>0.9109</td><td>golf</td><td>0.8989</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th colspan="2" scope="colgroup">infinity</th><th colspan="2" scope="colgroup">kiddie</th><th colspan="2" scope="colgroup">kidney</th><th colspan="2"></th></tr>
+    <tr><td>bravo</td><td>0.9410</td><td>elephant</td><td>0.8395</td><td>vacuum</td><td>0.8478</td><td></td><td></td></tr>
+    <tr><td>vacuum</td><td>0.9030</td><td>mustang</td><td>0.8335</td><td>elephant</td><td>0.7948</td><td></td><td></td></tr>
+    <tr><td>pinto</td><td>0.8841</td><td>bronco</td><td>0.8305</td><td>infinity</td><td>0.7898</td><td></td><td></td></tr>
+  </tbody>
+  <tbody>
+    <tr><th colspan="2" scope="colgroup">bravo</th><th colspan="2" scope="colgroup">delta</th><th colspan="2" scope="colgroup">golf</th><th colspan="2" scope="colgroup">lima</th></tr>
+    <tr><td>infinity</td><td>0.9410</td><td>elephant</td><td>0.8671</td><td>fiesta</td><td>0.9020</td><td>pinto</td><td>0.9944</td></tr>
+    <tr><td>pinto</td><td>0.8906</td><td>navy</td><td>0.8549</td><td>bronco</td><td>0.8989</td><td>navy</td><td>0.9251</td></tr>
+    <tr><td>fiesta</td><td>0.8757</td><td>mustang</td><td>0.8531</td><td>mustang</td><td>0.8386</td><td>elephant</td><td>0.9120</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th colspan="2" scope="colgroup">elephant</th><th colspan="2" scope="colgroup">navy</th><th colspan="2" scope="colgroup">vacuum</th><th colspan="2"></th></tr>
+    <tr><td>navy</td><td>0.9697</td><td>elephant</td><td>0.9697</td><td>infinity</td><td>0.9030</td><td></td><td></td></tr>
+    <tr><td>lima</td><td>0.9120</td><td>lima</td><td>0.9251</td><td>bronco</td><td>0.8938</td><td></td><td></td></tr>
+    <tr><td>pinto</td><td>0.9109</td><td>pinto</td><td>0.9188</td><td>kidney</td><td>0.8478</td><td></td><td></td></tr>
+  </tbody>
+</table><br>
 
 Of course, this is just a start.
 There are a few ways in which these can be refined.
@@ -190,3 +202,10 @@ See [README](https://github.com/uazhlt-ms-program/ling-582-fall-2025-course-proj
 ## References
 
 {% bibliography --cited --file references %}
+
+<style>
+  [data-bs-theme="dark"] .logo-light,
+  :root:not([data-bs-theme="dark"]) .logo-dark { display: none; }
+</style>
+<img class="logo-light" src="https://developer.nytimes.com/files/poweredby_nytimes_150b.png">
+<img class="logo-dark"  src="https://developer.nytimes.com/files/poweredby_nytimes_150c.png">
