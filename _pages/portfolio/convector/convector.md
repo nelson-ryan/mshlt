@@ -57,7 +57,7 @@ alt="Connections solution example"
 src="{{ '/images/connections_solved.svg' | relative_url }}">
 
 
-### <code style="color: var(--text-primary)">connector</code>
+### <span style="font-family: var(--font-mono)">connector</span>
 
 [{% include icon.html name="github" %}
 The original form of the project]({{ site.links.github }}/connector)
@@ -141,7 +141,7 @@ centroid of each cluster as a representation of a word's distinct sense.
 Then, to identify closest-matching puzzle cards, I ran a cosine comparison
 of each card's cluster centroids against all cluster centroids of other cards.
 
-## Results and Errors
+## Results
 
 As it stands now, the results are imperfect, but may show some promise.
 Consider the word set below from Connections No. 857 from 2025-10-15:
@@ -201,9 +201,7 @@ both refer to horses.
 Others, at a glance, are not readily evident, such as the
 found similarity between 'infinity' and 'vacuum' or 'bravo.'
 
-## Future of the Project
-
-### The existing method
+## Future
 
 Those more surprising cosine similarities may be due to the fact that the
 clustering was not tuned as rigorously as Thurnbauer et al.'s
