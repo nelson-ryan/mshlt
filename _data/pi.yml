@@ -4,10 +4,10 @@
 
 # EXAMPLE -- replace or delete
 - education:
-    - "Master of Science, Human Language Technology, University of Arizona"
+    - "Master of Science, Human Language Technology, University of Arizona (expected 2026)"
     - "Master of Arts, Linguistics, University of Arizona"
     - "Bachelor of Arts, Linguistics and French, University of Arizona"
   educationshort:
-    - "MS, Human Language Technology<br>University of Arizona"
+    - "MS, Human Language Technology<br>(expected 2026)<br>University of Arizona"
     - "MA, Linguistics<br>University of Arizona"
     - "BA, Linguistics and French<br>University of Arizona"
