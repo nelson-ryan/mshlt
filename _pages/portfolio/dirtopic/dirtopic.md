@@ -10,12 +10,10 @@ mermaid: true
 
 <div class="callout callout-info" markdown="0">
 {% include icon.html name="quote" class="callout-icon" %}
-<a style="font-weight:400" href="https://asofterworld.com/index.php?id=1131">
-I don't trust any
+<a style="font-weight:400" href="https://asofterworld.com/index.php?id=1213">
+My dream is to create a masterpiece
 <br>
-measure of self-worth
-<br>
-that involves numbers.
+that nobody ruins by understanding it.
 </a>
 </div>
 
