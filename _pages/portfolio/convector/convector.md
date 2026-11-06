@@ -162,6 +162,7 @@ but to the exclusion of 'olympic' and 'great' simply because of the extreme
 clustering time for those very common words' number of contexts&mdash;and
 its three closest cluster centroids.
 
+<div style="overflow-x: auto">
 <table>
   <tbody>
     <tr><th colspan="2">fiesta</th><th colspan="2">mustang</th><th colspan="2">pinto</th><th colspan="2">bronco</th></tr>
@@ -188,6 +189,7 @@ its three closest cluster centroids.
     <tr><td>pinto</td><td>0.9109</td><td>pinto</td><td>0.9188</td><td>kidney</td><td>0.8478</td><td></td><td></td></tr>
   </tbody>
 </table><br>
+</div>
 
 It's worth noting that this ranking does not incorporate the puzzle's
 requisite 4x4 grouping (as `connector` did with its size-constrained k-means);
