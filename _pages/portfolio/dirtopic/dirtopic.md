@@ -56,7 +56,7 @@ had already been selected as the basis of the model.
 While BERTopic itself had been unfamiliar to me at the time that I began,
 my prior experience with vector clustering using
 DBSCAN&mdash;in [a project](/portfolio/convector)
-that grew as part of LING 582 (Advanced Statistical NLP)&mdash;lended itself
+that grew as part of LING 582 (Advanced Statistical NLP)&mdash;lent itself
 directly to the clustering component of BERTopic.
 
 I inherited a basic outline of such a model, although I still needed to:

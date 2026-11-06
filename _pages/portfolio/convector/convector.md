@@ -7,6 +7,11 @@ permalink: /portfolio/convector/
 * TOC
 {:toc}
 
+<style>
+  [data-bs-theme="dark"] .logo-light,
+  :root:not([data-bs-theme="dark"]) .logo-dark { display: none; }
+</style>
+
 <div class="callout callout-info" markdown="0">
 <a style="font-weight:400" href="https://asofterworld.com/index.php?id=808">
 Missed Connection: Everybody, everywhere.
@@ -30,45 +35,63 @@ for the New York Times Games Connections puzzle.
 Connections is a daily puzzle that presents the user with 16
 items—generally individual words or short phrases—on 16 "cards" that the user is
 challenged to group into four categories of four cards according to unspecified
-(until after solving) commonalities within each category.
+commonalities within each category.
 Most commonly, said commonalities are semantic, often specifically words that
 appear within some given context.
 
 The words presented are ofen deliberately chosen for their ambiguity,
 providing misdirection as part of the challenge.
-As such, word-disambiguation is a core part of the puzzle.
+Even so, there is always only one possible solution.
+
+For example, in the puzzle dated 2025-10-15,
+'PINTO' and 'LIMA' may refer types of beans, whereas the
+correct groupings are Ford models and NATO phonetic letters.
+Similarly, 'GOLF' is a model of car, but the only possible solution to
+the whole puzzle requires it be grouped with 'LIMA'.
+
+<img class="logo-light" src="{{ '/images/nyt_lite.png' | relative_url }}">
+<img class="logo-dark"  src="{{ '/images/nyt_dark.png' | relative_url }}">
+
 
 ### <code style="color: var(--text-primary)">connector</code>
 
 [{% include icon.html name="github" %}
 The original form of the project]({{ site.links.github }}/connector)
-was fairly simplistic.
-It retrieved puzzle information directly from NYT Games 
+was fairly simplistic. The relevant components were:
 
-Shortcomings
+ * Retrieval of puzzle information for a given date directly from NYT Games' API
+ * Retrieval of [Stanford GloVe embeddings](https://nlp.stanford.edu/projects/glove)
+ stored in a local MySQL database
+ * k-means grouping on cosine similarities of the word vectors
 
- - Straight up didn't work
- - 
+This version had a number of shortcomings.
+Perhaps the most notable, which `convector` aimed to resolve, was that
+the GloVe embeddings combined all senses of any given word. That is,
+because the vector of 'MUSTANG' combined both the car and the horse, that vector
+would not be as close to the vector of 'PINTO' as if both vectors only
+represented the cars. I concluded, then, that a necessary prerequisite to
+solving the puzzle would be to felicitously represent not only the words
+themselves, but each distinct possible meaning of the words.
 
-Meanwhile, {% cite thurnbauer2023 --file references %}
+Thus the goal of `convector` became to:
+
+1. Disambiguate the words on the puzzle cards
+1. Group the words according to the nearest *possible* meanings between them
+
+### Thurnbauer et al.
+
+Meanwhile, {% nocite thurnbauer2023 --file references %}
+[Thurnbauer et al. (2023)](#mcq2008)
 present a method of unsupervised
 word-disambiguation by means of density-based clustering (DBSCAN) based on
 a given target word's context in a corpus.
 
-I have chosen to adapt their approach to word-disambiguation to the task of
-the Connections solver; that is, exploring their approach as a means to
-automatically generate a solution to any given Connections puzzle.
-This is a continuation of an earlier attempt to achieve the same.
-The first attempt, which simply used a cosine comparison of pre-trained
-GloVe embeddings, was ineffective. That ineffectiveness is not entirely
-surprising, because such word embeddings encoded all meanings of a word,
-which is problematic when a single meaning is the key to a solution.
-
-Because part of the spirit of this project is a re-creation of previous work,
-it can't be said to be entirely novel; however, the adaptation of that work
-toward my particular application of course is.
-
 ## Approach
+
+I chose, then, to adapt a somewhat simplified approach to word-disambiguation
+to the task of the Connections solver.
+That is, to roughly recreate the word-disambiguation process and use the
+resulting vectors to find the nearest words within any given Connections puzzle.
 
 While I was able to obtain the code used by Thurnbauer et al. for their
 published paper, I found that it relied heavily on a pre-existing model,
@@ -129,25 +152,25 @@ beans.
 
 <table>
   <tbody>
-    <tr><th colspan="2" scope="colgroup">fiesta</th><th colspan="2" scope="colgroup">mustang</th><th colspan="2" scope="colgroup">pinto</th><th colspan="2" scope="colgroup">bronco</th></tr>
+    <tr><th colspan="2">fiesta</th><th colspan="2">mustang</th><th colspan="2">pinto</th><th colspan="2">bronco</th></tr>
     <tr><td>bronco</td><td>0.9103</td><td>bronco</td><td>0.9485</td><td>lima</td><td>0.9944</td><td>mustang</td><td>0.9485</td></tr>
     <tr><td>golf</td><td>0.9020</td><td>bravo</td><td>0.8688</td><td>navy</td><td>0.9188</td><td>fiesta</td><td>0.9103</td></tr>
     <tr><td>bravo</td><td>0.8757</td><td>fiesta</td><td>0.8560</td><td>elephant</td><td>0.9109</td><td>golf</td><td>0.8989</td></tr>
   </tbody>
   <tbody>
-    <tr><th colspan="2" scope="colgroup">infinity</th><th colspan="2" scope="colgroup">kiddie</th><th colspan="2" scope="colgroup">kidney</th><th colspan="2"></th></tr>
+    <tr><th colspan="2">infinity</th><th colspan="2">kiddie</th><th colspan="2">kidney</th><th colspan="2"></th></tr>
     <tr><td>bravo</td><td>0.9410</td><td>elephant</td><td>0.8395</td><td>vacuum</td><td>0.8478</td><td></td><td></td></tr>
     <tr><td>vacuum</td><td>0.9030</td><td>mustang</td><td>0.8335</td><td>elephant</td><td>0.7948</td><td></td><td></td></tr>
     <tr><td>pinto</td><td>0.8841</td><td>bronco</td><td>0.8305</td><td>infinity</td><td>0.7898</td><td></td><td></td></tr>
   </tbody>
   <tbody>
-    <tr><th colspan="2" scope="colgroup">bravo</th><th colspan="2" scope="colgroup">delta</th><th colspan="2" scope="colgroup">golf</th><th colspan="2" scope="colgroup">lima</th></tr>
+    <tr><th colspan="2">bravo</th><th colspan="2">delta</th><th colspan="2">golf</th><th colspan="2">lima</th></tr>
     <tr><td>infinity</td><td>0.9410</td><td>elephant</td><td>0.8671</td><td>fiesta</td><td>0.9020</td><td>pinto</td><td>0.9944</td></tr>
     <tr><td>pinto</td><td>0.8906</td><td>navy</td><td>0.8549</td><td>bronco</td><td>0.8989</td><td>navy</td><td>0.9251</td></tr>
     <tr><td>fiesta</td><td>0.8757</td><td>mustang</td><td>0.8531</td><td>mustang</td><td>0.8386</td><td>elephant</td><td>0.9120</td></tr>
   </tbody>
   <tbody>
-    <tr><th colspan="2" scope="colgroup">elephant</th><th colspan="2" scope="colgroup">navy</th><th colspan="2" scope="colgroup">vacuum</th><th colspan="2"></th></tr>
+    <tr><th colspan="2">elephant</th><th colspan="2">navy</th><th colspan="2">vacuum</th><th colspan="2"></th></tr>
     <tr><td>navy</td><td>0.9697</td><td>elephant</td><td>0.9697</td><td>infinity</td><td>0.9030</td><td></td><td></td></tr>
     <tr><td>lima</td><td>0.9120</td><td>lima</td><td>0.9251</td><td>bronco</td><td>0.8938</td><td></td><td></td></tr>
     <tr><td>pinto</td><td>0.9109</td><td>pinto</td><td>0.9188</td><td>kidney</td><td>0.8478</td><td></td><td></td></tr>
@@ -173,6 +196,8 @@ It is worth acknowledging that there is already a follow-up paper from (many of)
 the same authors:
 {% cite reisinger2024 --file references %};
 however, I have not yet delved into this later work.
+
+{% cite lee2019settransformerframeworkattentionbased --file references %};
 
 It is also worth acknowledging that Thurnbauer et al. themselves pointed out
 that a TF-IDF adjustment on context words may be effective in narrowing words'
@@ -203,9 +228,5 @@ See [README](https://github.com/uazhlt-ms-program/ling-582-fall-2025-course-proj
 
 {% bibliography --cited --file references %}
 
-<style>
-  [data-bs-theme="dark"] .logo-light,
-  :root:not([data-bs-theme="dark"]) .logo-dark { display: none; }
-</style>
 <img class="logo-light" src="https://developer.nytimes.com/files/poweredby_nytimes_150b.png">
 <img class="logo-dark"  src="https://developer.nytimes.com/files/poweredby_nytimes_150c.png">
