@@ -67,9 +67,9 @@ where requirements were such that I used SQL and Powershell exclusively.
 I have become an ardently zealous user of (Neo)vim.
 
 In a similar spirit, I undertook personal programming projects, including
-[an endeavor to retrieve and parse](/porfolio/asofterworld/)
+[an endeavor to retrieve and parse](/portfolio/asofterworld/)
 the content of the concluded webcomic-adjacent art project
-[A Softer World](https://asofterworld.com/), with which I have no affiiation.
+[A Softer World](https://asofterworld.com/), with which I have no affiliation.
 I also developed a project to monitor the well-being and health of my cat
 by tracking and plotting her weight and her litter box usage in
 [whiskr](/portfolio/whiskr/), written in R.
@@ -80,7 +80,7 @@ utilities to support internal systems.
 
 I then chose to further my development skills within my familiar affinity of
 Linguistics; thus returned to the University of Arizona in the HLT program,
-thereby rejoining my new career path with my LInguistics background.
+thereby rejoining my new career path with my Linguistics background.
 
 In the capacity of a mass of mushy neurons piloting a skeleton wrapped in meat,
 I find enjoyment in my cat, philosophy, and the absence of extreme heat.

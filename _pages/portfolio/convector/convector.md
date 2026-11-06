@@ -113,9 +113,9 @@ That is, I roughly recreated the word-disambiguation process and used the
 resulting cluster centroids as the basis for grouping words
 within any given Connections puzzle.
 
-While Matthias Thurnbauer graciously shared the code used for the published
-paper, it relied on their own trained model and various external files.
-Granted, I had no expectation to use their particular model
+Upon request, Matthias Thurnbauer graciously shared the code used for the
+published paper. While it relied on their own trained model and
+various local files, I had no expectation to use their particular model
 (not only because it used the German Wikipedia).
 This left me to devise the preprocessing of Wikipedia and training of
 the CBOW model.

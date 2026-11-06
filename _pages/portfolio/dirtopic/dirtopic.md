@@ -111,7 +111,7 @@ A more exhaustive UML diagram is provided at the [bottom of this page](#appendix
 
 ### Preprocessing
 
-One function of `Preprocessor` is to clean corpus documents of various
+One function of `Preprocessor` is to clean corpus documents of
 formatting and uninformative text. This is achieved primarily through
 regex, and I inherited much of the email-cleaning regex at the time that I
 began, though I later amended it. Once transcripts were introduced, we were
@@ -128,11 +128,11 @@ to ensure that the same process is applied to all corpora.
 In addition to splitting documents on sentences
 (discussed [below](#sentence-embeddings)), tokenizing, lemmatizing,
 and excluding stop words and select NER tags,
-a filter of custom stop words is applied, which is defined in `.nlp_filters`
-of the module. 
+a filter of custom stop words is applied, which is defined in
+`ditm.nlp_filters`.
 
-There were attempts, prior to my start, to build stop words from email
-senders and recipients, although this added a lot of complexity and was
+There were attempts, prior to my start, to programmatically build stop words
+from names in email metadata, although this added a lot of complexity and was
 likely redundant with excluding `PERSON` NER tags; thus it was abandoned.
 The custom stop word list remained to mitigate topics forming from common
 and uninformative words.
@@ -153,8 +153,8 @@ vectors, `en_core_web_sm` is used. Motivated by computational performance,
     NLP.add_pipe("sentencizer")
 ```
 
-After lemmatization, the `Corpus` also has a `min_tokens` parameter, which
-filters documents below a certain threshold,
+`Corpus` also has a `min_tokens` parameter, which
+filters lemmatized documents below that threshold,
 thereby excluding very short documents whose vectors may be saturated by
 a single token (when set to 2). Under consideration that emails tend to
 be comprised of short messages, this was kept low.
@@ -176,9 +176,9 @@ concepts related to those used in BERTopic
 to handle the model in an informed manner.
 
 The `bertopic` Python package is built with a number of defaults that can be
-used "out of the box," with the caveat that even some defaults
-(namely UMAP dimensionality-reduction) are prepared in advance and fed to the
-model. This separation was held, whereas we mostly kept the BERTopic
+used "out of the box," with the caveat that some defaults
+(namely UMAP dimensionality-reduction) are best prepared in advance and fed to
+the model. This separation was held, whereas we mostly kept the BERTopic
 default algorithms.
 
 To facilitate tuning hyperparameters of the model,
@@ -291,11 +291,11 @@ most characterize those topics in relation to others.
 The only modification to defaults here was to set
 `reduce_frequent_words`, which, as the name implies, lessens the prominence
 of words that appear commonly throughout the corpus but are not stop words.
-This had a favorable effect on the labels generated.
+This had a favorable effect on the labels.
 
 Additionally, many labels ended up with some redundancy.
 Adding Maximal Marginal Relevance as a Representation Model helped to
-reduce such redundancy, though the effect was not as apparent as
+reduce this, though the effect was not as apparent as
 `reduce_frequent_words`. As different `diversity` values are low-stakes,
 they were not deeply explored.
 
@@ -335,20 +335,18 @@ how these topics become more or less prominent over time.
 
 While `bertopic` includes a `visualize_topics_over_time()` plot,
 it is not well-suited to this project.
-It primarily concerns how the words used within a given topic may change
+It primarily concerns how words characterizing a given topic may change
 over time, which is not a concern here.
-Meanwhile, the included visualization plots raw frequency,
+Meanwhile, it plots only raw frequency,
 which is problematic because large topics dominate.
 
 Much to my begrudging chagrin&mdash;but at the encouragement of my
 employer&mdash;the superpowered search-engine known as Claude produced a
 suggestion for an alternative: to borrow from
-[Monroe et al. (2008)](#mcq2008)
-{% nocite mcq2008 --file references %}
+[Monroe et al. (2008)](#mcq2008) {% nocite mcq2008 --file references %}
 to use a log-odds ratio with an informative Dirichlet prior.
-I thus reviewed the paper and the appropriateness of the application of
-this method to the goals of the project. Claude produced this
-calculation and the visualization.
+I thus reviewed the paper and the suitability of
+this method to the goals of the project.
 
 While the *Fightin' Words* paper concerned identifying words' prominence
 between separate corpora, this adaptation of that method compares
@@ -384,13 +382,11 @@ represent topics relating to the pandemic, vaccination, and remote work.
 <iframe data-expand
     src="{{ '/plots/timeviz.html' | relative_url }}"
     title="Topic prominence over time heatmap"
-    width="100%" height="350" loading="lazy"
+    width="100%" height="570" loading="lazy"
 ></iframe>
 </div>
 
 ## Other Challenges
-
-### Computational Hurdles
 
 Computational limitations characterized the main difficulties during the
 course of the project, though none proved to be a great detriment.
@@ -406,13 +402,12 @@ increase as much as quadratically with the number of documents
 and DBSCAN).
 
 Removing HDBSCAN's probability calculations, however, reduced the clustering to
-minutes. Thus the longest-running stages of the model were generating
-sentence embeddings from `all-MiniLM-L6-v2` and reducing the dimensionality
-with UMAP, running a few hours in total for the final corpus,
-with the latter being the longer.
+minutes. Thus the longest-running stages of the model became the
+`all-MiniLM-L6-v2` embeddings and UMAP reductions,
+running a few hours in total for the final corpus.
 
 The addition of transcripts increased the corpus size more than anticipated;
-while they were expected to be a small addition relative to the email corpus,
+while they were expected to be a small addition relative to emails,
 the size exceeded emails substantially.
 As a result, processing hit memory limits at multiple stages: UMAP and HDBSCAN.
 
@@ -430,11 +425,11 @@ the investment realm "has a short memory."
 
 A breakthrough occurred entirely by accident. While intending to force errors
 from a high `min_samples` value, I unwittingly set it to `1` alongside a very
-high `min_cluster_size`, which resulted in very reasonable topic
+high `min_cluster_size`, resulting in very reasonable topic
 clusters&mdash;a surprise when I had been previously hesitant to set it very low
-after initial calibration used the `HDBSCAN` default of using the same
-value as `min_cluster_size`. This led to another round of calibration sweeps
-with `mlflow`.
+after initial calibration used the `HDBSCAN` default of matching
+`min_cluster_size`.
+This led to another round of calibration sweeps with `mlflow`.
 
 Thus, the model was capable of using the original query period starting in
 2007; however, the transcript corpus did not cover this entire timeframe,
@@ -450,10 +445,10 @@ concerns about drift;
 in case of such drift, some hyperparameters may need adjustment.
 Overall the model appeared very resilient to small changes, though I
 documented the model with guidelines on recalibration.
-The same applies should they add further corpus sources with new
+The same applies should they add further corpora with new
 `Loader` and `Preprocessor` subclasses.
 
-`mlflow` is likely to be kept, but not for a secondary purpose that it has
+`mlflow` is likely to be kept, but not for the secondary purpose that it also
 served during development: an end-user portal to view the output.
 For this purpose, the team is exploring Streamlit, a data-app platform, to
 allow for a more interactive means for users to inspect the topics.
