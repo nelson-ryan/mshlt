@@ -10,12 +10,21 @@ mermaid: true
 
 <div class="callout callout-info" markdown="0">
 {% include icon.html name="quote" class="callout-icon" %}
-<a style="font-weight:400" href="https://asofterworld.com/index.php?id=871">
-Sure, the police can read your emails,
+<a style="font-weight:400" href="https://asofterworld.com/index.php?id=1213">
+My dream is to create a masterpiece
 <br>
-but what do you have to hide?
+that nobody ruins by understanding it.
+</a>
+</div>
+
+<div class="callout callout-info" markdown="0">
+{% include icon.html name="quote" class="callout-icon" %}
+<a style="font-weight:400" href="https://asofterworld.com/index.php?id=415">
+If you repeat a word again and again
 <br>
-That was rhetorical. We already know.
+it loses its meaning.
+<br>
+Apparently this also works with heartbreak.
 </a>
 </div>
 

@@ -13,10 +13,33 @@ permalink: /portfolio/convector/
 </style>
 
 <div class="callout callout-info" markdown="0">
+{% include icon.html name="quote" class="callout-icon" %}
 <a style="font-weight:400" href="https://asofterworld.com/index.php?id=808">
 Missed Connection: Everybody, everywhere.
 <br>
 I think I have spring fever.
+</a>
+</div>
+
+<div class="callout callout-info" markdown="0">
+{% include icon.html name="quote" class="callout-icon" %}
+<a style="font-weight:400" href="https://asofterworld.com/index.php?id=1217">
+I used to say I missed you after just a weekend,
+<br>
+like a child learning to talk,
+<br>
+who calls every cat a tiger.
+</a>
+</div>
+
+<div class="callout callout-info" markdown="0">
+{% include icon.html name="quote" class="callout-icon" %}
+<a style="font-weight:400" href="https://asofterworld.com/index.php?id=838">
+Crowds make me lonely.
+<br>
+Until I start trying to guess which one of them
+<br>
+is feeling the same way.
 </a>
 </div>
 
