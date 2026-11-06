@@ -9,15 +9,6 @@ permalink: /portfolio/whiskr/
 
 <div class="callout callout-info" markdown="0">
 {% include icon.html name="quote" class="callout-icon" %}
-<a style="font-weight:400" href="https://asofterworld.com/index.php?id=858">
-Oh no.
-<br>
-What if my love for fluffy kittens is prone to confirmation bias?
-</a>
-</div>
-
-<div class="callout callout-info" markdown="0">
-{% include icon.html name="quote" class="callout-icon" %}
 <a style="font-weight:400" href="https://asofterworld.com/index.php?id=386">
 Yes. Yes I am the fluffiest kitty oh my gosh ever.
 <br>

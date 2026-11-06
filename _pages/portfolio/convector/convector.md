@@ -14,26 +14,6 @@ permalink: /portfolio/convector/
 
 <div class="callout callout-info" markdown="0">
 {% include icon.html name="quote" class="callout-icon" %}
-<a style="font-weight:400" href="https://asofterworld.com/index.php?id=808">
-Missed Connection: Everybody, everywhere.
-<br>
-I think I have spring fever.
-</a>
-</div>
-
-<div class="callout callout-info" markdown="0">
-{% include icon.html name="quote" class="callout-icon" %}
-<a style="font-weight:400" href="https://asofterworld.com/index.php?id=1217">
-I used to say I missed you after just a weekend,
-<br>
-like a child learning to talk,
-<br>
-who calls every cat a tiger.
-</a>
-</div>
-
-<div class="callout callout-info" markdown="0">
-{% include icon.html name="quote" class="callout-icon" %}
 <a style="font-weight:400" href="https://asofterworld.com/index.php?id=838">
 Crowds make me lonely.
 <br>
@@ -72,8 +52,9 @@ correct groupings are Ford models and NATO phonetic letters.
 Similarly, 'GOLF' is a model of car, but the only possible solution to
 the whole puzzle requires it be grouped with 'LIMA'.
 
-<img class="logo-light" src="{{ '/images/nyt_lite.png' | relative_url }}">
-<img class="logo-dark"  src="{{ '/images/nyt_dark.png' | relative_url }}">
+<img data-expand
+style="object-fit: cover; object-position: center;"
+src="{{ '/images/connections_solved.svg' | relative_url }}">
 
 
 ### <code style="color: var(--text-primary)">connector</code>
@@ -92,8 +73,8 @@ Perhaps the most notable, which `convector` aimed to resolve, was that
 the GloVe embeddings combined all senses of any given word. That is,
 because the vector of 'MUSTANG' combined both the car and the horse, that vector
 would not be as close to the vector of 'PINTO' as if both vectors only
-represented the cars. I concluded, then, that a necessary prerequisite to
-solving the puzzle would be to felicitously represent not only the words
+represented the cars. Because of this, a necessary prerequisite to
+solving the puzzle must be to felicitously represent not only the words
 themselves, but each distinct possible meaning of the words.
 
 Thus the goal of `convector` became to:
@@ -109,39 +90,56 @@ present a method of unsupervised
 word-disambiguation by means of density-based clustering (DBSCAN) based on
 a given target word's context in a corpus.
 
+Their approach involved training a CBOW model on the German Wikipedia, then
+using that model to creating context vectors from the sum of the token vectors
+for each word's context (k = 5). Those context vectors, representing every
+occurrence for each word, were then clustered with DBSCAN to produce clusters
+representing the distinct senses of a given word. They tuned the DBSCAN model
+per word with a grid search over &epsilon; and minimum samples against
+a custom metric combining cluster count, silhouette score, &epsilon;, and
+noise ratio.
+
+Then they labeled each cluster centroid, representing a distinct sense of
+the given word, according to the closest word vectors in each of Word2Vec's
+"input" and "output" vector matrices; these two comparisons yielded labels
+that reflected words of similar type/function and of thematic similarity,
+respectively.
+
 ## Approach
 
-I chose, then, to adapt a somewhat simplified approach to word-disambiguation
-to the task of the Connections solver.
+I adapted a somewhat simplified version of Thurnbauer's
+word-disambiguation method to the task of the Connections solver.
 That is, to roughly recreate the word-disambiguation process and use the
-resulting vectors to find the nearest words within any given Connections puzzle.
+resulting cluster centroids as the basis for grouping words
+within any given Connections puzzle.
 
-While I was able to obtain the code used by Thurnbauer et al. for their
-published paper, I found that it relied heavily on a pre-existing model,
-i.e. that which they trained for their own use, and various external files.
-Indeed, I had no expectation to use their particular model (not only because
-it used the German wikipedia), this left me to devise the preprocessing
-and training.
+While Matthias Thurnbauer graciously shared the code used for the published
+paper, it relied on their own trained model and various external files.
+Granted, I had no expectation to use their particular model
+(not only because it used the German Wikipedia).
+This left me to devise the preprocessing of Wikipedia and training of
+the CBOW model.
 
-I largely followed what Thurnbauer et al. described in their paper.
-That is, I also used Wikipedia as a corpus (albeit the English one).
+To this end, I largely followed what Thurnbauer et al. described in their paper.
+That is, I also used Wikipedia as a corpus&mdash;albeit the English one.
 Similarly, I followed their lead in using Spacy for preprocessing and CBOW
 with a window of 5 for the model.
 
-Then, for each word in a given test puzzle, a vector for every context therof
-was created by averaging the trained embedding for each word in the individual
-context.
+Then, for each word in a given test puzzle, I created a vector for every context
+therof by averaging the trained embedding for each word in the individual
+context (Thurnbauer et al. summed context words, though this distinction
+does not affect the cosine comparison).
 
-The set of context vectors were then fit to a DBSCAN model—that is, one DBSCAN
-for the set of one word's context vectors. Roughly following Thurnbauer et al.,
-the parameters used for DBSCAN were an epsilon value of .2 and a minimum count
-of 10.
-The DBSCAN result is then a set of clustered vectors, meant to correspond to
-a distinct or polysemic sense of a word.
+For the DBSCAN clustering, my parameter selection was somewhat arbitrary:
+&epsilon;=.2 is close to their best result in their 'mars' example, and
+set minimum samples to 10 to keep the resulting clusters too numerous
+(rather than their min samples of 5 for 'mars').
+I fit each word's set of context vectors to a DBSCAN model&mdash;that is,
+one DBSCAN for the set of one word's context vectors&mdash;and treated the
+centroid of each cluster as a representation of a word's distinct sense.
 
-As a first pass of comparing these clusters, I chose to represent the cluster
-with the centroid of its members, then ran a cosine comparison of each of a
-word's clusters against all clusters of other words.
+Then, to identify closest-matching puzzle cards, I ran a cosine comparison
+of each of card's cluster centroids against all cluster centroid of other cards.
 
 ## Results and Errors
 
@@ -150,28 +148,17 @@ consider the word set below from Connections No. 857 from 2025-10-15:
 
 |     |       |       |       |       |
 | --- | :---: | :---: | :---: | :---: |
-| Types of pools         | infinity | kiddie | kidney  | olympic |
-| NATO phonetic alphabet | bravo    | delta  | golf    | lima    |
-| Ford models            | bronco   | fiesta | mustang | pinto   |
 | ___ seal               | elephant | great  | navy    | vacuum  |
+| Ford models            | bronco   | fiesta | mustang | pinto   |
+| NATO phonetic alphabet | bravo    | delta  | golf    | lima    |
+| Types of pools         | infinity | kiddie | kidney  | olympic |
 {: .no-header}
 <br>
 
-As an exploratory test, below are each word—in no particular order,
-but to the exclusion of 'olympic' and 'general'—and the top closest (in terms of
-cosine similarity) cluster centroid vector.
-
-While the result does not conform to the puzzle categories
-(which is not to be expected, because the types of *intuitive* similarity are
-not the same in each group), there are identifiable commonalities within
-a group's rankings.
-
-These commonalities also indicate some of the possible red herrings of the
-puzzle.
-For example, there is a pattern of models of cars being grouped together;
-while this is an intended categorization, the inclusion of 'golf' (a Volkswagen
-model) is reasonable. Similarly, 'lima' and 'pinto' are near, being names of
-beans.
+As an exploratory test, below are each word&mdash;in no particular order,
+but to the exclusion of 'olympic' and 'general' simply because of the extreme
+clustering time for those very common words' number of contexts&mdash;and
+the top closest (in terms of cosine similarity) cluster centroid vector.
 
 <table>
   <tbody>
@@ -200,52 +187,66 @@ beans.
   </tbody>
 </table><br>
 
-Of course, this is just a start.
-There are a few ways in which these can be refined.
-Here, I've only compared cluster centroids, whereas Thurnbauer et al.
-offer different types of comparisons that yield different similarities:
-thematic similarity versus similarity in type and function.
+It's worth noting that this ranking does not incorporate the puzzle's
+requisite 4x4 grouping; they are only the closest matches between the multiple
+clusters/senses of each word to others.
 
-Given that the different categorizations from the puzzle use different types of
-similarity, multiple such means of comparison should be incorporated.
+Thus the closest match among them, 'pinto'/'lima' at 0.9944, is consistent
+with the very strong similarity between the names of beans. 
+It is less clear, from this view alone, whether the similarity between
+'mustang' and 'bronco' are because those are Ford models or because they
+both refer to horses.
 
-Even then, I will need to devise a way to perform the grouping that best allows
-for an even classification of four words into four groups. This is a matter
-of future consideration.
+Others, at a glance, are not readily evident, such as the
+found similarity between 'infinity' and 'vacuum' or 'bravo.'
 
-## Other future improvements
+## Future of the Project
 
-It is worth acknowledging that there is already a follow-up paper from (many of)
-the same authors:
+### The existing method
+
+Those more surprising cosine similarities may be due to the fact that the
+clustering was not tuned as rigorously as Thurnbauer et al.'s
+(or at all, for that matter). An obvious step toward improvement would be
+to tune each clustering model to an objective metric in that same way.
+In the case of very frequent words such as those excluded above, this
+would require a great deal of processing time
+(a single clustering of 'great', with 1.2M contexts, would take roughly
+3 hours on my hardware). This could reasonably
+be mitigated by taking a smaller sample of contexts rather every occurrence.
+
+Assuming the clustering was appropriately tuned, then the next step would be
+apply the 4x4 requirement, organizing the highest scores to some optimal
+combination.
+
+Furthermore, Thurnbauer et al. also pointed out that a TF-IDF adjustment
+during the calculation of context vectors, thereby downweighting common
+words among the contexts, may be effective in producing more felicitous
+context vectors. This leads me to consider that class-based TF-IDF à la BERTopic
+{% cite grootendorst2022 --file references %}
+could be useful in identifying the senses represented by each cluster.
+
+It's worth noting that not all Connections puzzles' solution categories
+follow a pattern of semantic similarity. While some are explicitly based
+on a word's frequent context (as with the '___ seal' category), others
+are not based directly on meaning or have the semantic relation obscured.
+For example, the puzzle dated 2026-11-05 had 'brando,' 'gig,' 'run,' and
+'whisker' as "Liquors with the last letters changed."
+Basing a solution on distributional semantics,
+as I've attempted, would likely struggle with these.
+
+
+It is worth acknowledging that there is already a follow-up paper from
+some of the same authors as Thurnbauer et al.
 {% cite reisinger2024 --file references %};
 however, I have not yet delved into this later work.
 
-{% cite lee2019settransformerframeworkattentionbased --file references %};
-
-It is also worth acknowledging that Thurnbauer et al. themselves pointed out
-that a TF-IDF adjustment on context words may be effective in narrowing words'
-distinct meanings; I believe that that is a reasonable assessment.
-
-That being said, mine is still very much an incomplete project, so there is
-much to be done in order to apply these clustered vectors to the puzzle.
-
-One thing that stands out in particular if I were to continue with the
-DBSCAN approach is that
-considerations must be made for the computational time required by DBSCAN,
-which is impractical for common words, appearing to run at O(n^2).
-For instance, 'navy', with 349,335 occurrences, took a bit over 18 minutes.
-Meanwhile, extrapolating for 'great', with 1.2 million occurrences,
-could take as much as 3 hours (to say nothing of memory limitations).
-For the moment, I've simply excluded from testing any words with excessive
-counts. It consider it might be reasonable to simply set a cap on the number
-of occurrences/contexts to use, randomly sampled, which I imagine would still
-be plenty of data to capture the distinct clusters.
-
-## [Link to code repo](https://github.com/uazhlt-ms-program/ling-582-fall-2025-course-project-code-1184776211)
-
-## Reproducibility
-
-See [README](https://github.com/uazhlt-ms-program/ling-582-fall-2025-course-project-code-1184776211)
+What I think is the most exciting course, however,
+is to explore how a neural network may be
+useful in the interest of a Connections solver.
+In particular, a Set Transformer
+{% cite lee2019settransformerframeworkattentionbased --file references %},
+where an unordered set of vectors (all of each card's cluster centroids)
+would be grouped as labels in the output.
 
 ## References
 
