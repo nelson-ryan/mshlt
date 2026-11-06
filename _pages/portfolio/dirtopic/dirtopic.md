@@ -428,8 +428,8 @@ A breakthrough occurred entirely by accident. While intending to force errors
 from a high `min_samples` value, I unwittingly set it to `1` alongside a very
 high `min_cluster_size`, resulting in very reasonable topic
 clusters&mdash;a surprise when I had been previously hesitant to set it very low
-after initial calibration used the `HDBSCAN` default of matching
-`min_cluster_size`.
+after initial calibration used the `HDBSCAN` default of setting `min_samples`
+equal to `min_cluster_size`.
 This led to another round of calibration sweeps with `mlflow`.
 
 Thus, the model was capable of using the original query period starting in
