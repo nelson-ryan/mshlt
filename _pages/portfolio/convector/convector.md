@@ -14,15 +14,14 @@ permalink: /portfolio/convector/
 
 <div class="callout callout-info" markdown="0">
 {% include icon.html name="quote" class="callout-icon" %}
-<a style="font-weight:400" href="https://asofterworld.com/index.php?id=838">
-Crowds make me lonely.
+<a style="font-weight:400" href="https://asofterworld.com/index.php?id=1217">
+I used to say I missed you after just a weekend,
 <br>
-Until I start trying to guess which one of them
+like a child learning to talk,
 <br>
-is feeling the same way.
+who calls every cat a tiger.
 </a>
 </div>
-
 
 # <a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} <code>{{ page.title }}</code></a><br><small><small>Looking for Connections in All the Wrong Places</small></small>
 
