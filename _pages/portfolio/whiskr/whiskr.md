@@ -14,11 +14,9 @@ Yes. Yes I am the fluffiest kitty oh my gosh ever.
 <br>
 And every day I learn how to make myself smarter and fluffier.
 <br>
-I am the fluffly singularity.
+I am the fluffy singularity.
 </a>
 </div>
 
-# <a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} <code>{{ page.title }}</code></a>
-
-## Artemis
+# <a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} <code>{{ page.title }}</code></a><br><small><small>Artemis: A Tale of Cats and Stones</small></small>
 
