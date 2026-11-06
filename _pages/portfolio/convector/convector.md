@@ -30,6 +30,8 @@ The concept for this project began in a very basic form as part of
 LING 508 (Computational Techniques for Linguists), later becoming a bit more
 developed as a project for LING 582 (Advanced Statistical NLP).
 
+<a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} {{ site.links.github }}/{{ page.title }}</a>
+
 ## Goal and Background
 
 Ultimately, the core goal of the project is to create an automated solver

@@ -28,6 +28,8 @@ I had maintained good relations with the company,
 which was eager to bring me in to serve as the
 primary NLP engineer for the project.
 
+<a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} {{ site.links.github }}/{{ page.title }}</a>
+
 ## Goals
 
 The goal of the project was to identify the salient topics among a timestamped
