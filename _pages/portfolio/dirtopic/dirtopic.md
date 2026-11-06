@@ -25,17 +25,16 @@ I undertook this project during my internship in 2026 at the very company that
 I had left before beginning the HLT program, at which time the company had
 no inkling of undertaking any projects relating to NLP or language modeling.
 I had maintained good relations with the company,
-which was eager to bring me in to serve as the
-primary NLP engineer for the project.
+which was eager to bring me in as the primary NLP engineer.
 
 <a href="{{ site.links.github }}/{{ page.title }}">{% include icon.html name="github" %} {{ site.links.github }}/{{ page.title }}</a>
 
 ## Goals
 
 The goal of the project was to identify the salient topics among a timestamped
-corpus and to identify changes in the topic prominence over time.
+corpus and to identify trends in topic prominence over time.
 The output is presented to a portfolio manager to assess any rises or falls of
-such topic prominence such that they might inform approaches to investment
+topic prominence such that they might inform approaches to investment
 decisions.
 
 Thus the base requirements of the project were:
@@ -74,9 +73,9 @@ I met regularly with team members and stakeholders
 
 ## Corpus
 
-At the time that I began, it was known that the production model would be
+At the time that I began, it was planned that the production model would be
 fed from a database holding the corpus. It was also expected that the corpus
-would be expanded to different sources; the original corpus source considered
+would be expanded to different sources; the first corpus
 was composed of company-internal emails, but there were discussions of also
 incorporating meeting transcripts. At the onset, however, the data available
 was a limited sample of emails in CSV format.
@@ -92,11 +91,11 @@ as well as allowing for additional corpora to be included in the composite
 without affecting the API treatment of the corpus as a whole.
 
 Each `Corpus`, then, has components that can be similarly readily changed:
-* `Loader`: Abstract Class. Specifies the data source and retrieves therefrom
+* `Loader`: Abstract Class. Specifies the data source and retrieves therefrom.
   * `CsvLoader`: Reads from a given path and normalizes columns. Email-specific,
  used in early testing, adaptable if needed.
   * `DbLoader`: Abstract Class. Contains the SQLAlchemy connection and query,
-with subclasses to define relevant tables and data-source-specific normalization.
+with subclasses to hold relevant tables and data-source-specific normalization.
      * `EmailDbLoader`
      * `TranscriptDbLoader`
 * `Preprocessor`: Abstract Class. Performs corpus-type-specific cleaning.
@@ -126,7 +125,7 @@ and lemmatization&mdash;as a class attribute of the parent class (thus only
 one spaCy model is loaded).
 
 `Preprocessor.lemmatize()` is defined in the parent class
-to ensure that the same process is applied to all corpora.
+to ensure a uniform process across all corpora.
 In addition to splitting documents on sentences
 (discussed [below](#sentence-embeddings)), tokenizing, lemmatizing,
 and excluding stop words and select NER tags,
@@ -169,7 +168,7 @@ for a loss in meaningful documents).
 
 ## BERTopic 
 
-My very first task&mdash;even before officially starting the internship
+My very first task&mdash;even before officially starting the
 role&mdash;was to become familiar with BERTopic. It was in this capacity that
 I was uniquely qualified to manage this project; that is, through the course
 of the HLT program, I had become sufficiently familiar with underlying
