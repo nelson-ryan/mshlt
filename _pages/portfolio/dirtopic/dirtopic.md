@@ -119,9 +119,9 @@ fortunate in that they are consistently formatted, which made it
 straightforward to strip them of text signalling interlocutors and of
 the moderator's sections, which are uninformative.
 
-The `Preprocessor` also holds a SpaCy pipeline&mdash;used for tokenization
+The `Preprocessor` also holds a spaCy pipeline&mdash;used for tokenization
 and lemmatization&mdash;as a class attribute of the parent class (thus only
-one SpaCy model is loaded).
+one spaCy model is loaded).
 
 `Preprocessor.lemmatize()` is defined in the parent class
 to ensure that the same process is applied to all corpora.
@@ -144,7 +144,7 @@ the filter remained in place until late in development. After
 consulting with the stakeholder and testing the output, I removed this
 exclusion.
 
-Given that the use of SpaCy's model was not dependent on its pretrained
+Given that the use of spaCy's model was not dependent on its pretrained
 vectors, `en_core_web_sm` is used. Motivated by computational performance,
 `parser` is excluded and replaced with `sentencizer`:
 

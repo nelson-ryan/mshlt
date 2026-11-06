@@ -32,7 +32,7 @@ developed as a project for LING 582 (Advanced Statistical NLP).
 
 ## Goal and Background
 
-At its heart, the core goal of the project is to create an automated solver
+Ultimately, the core goal of the project is to create an automated solver
 for the New York Times Games Connections puzzle.
 
 Connections is a daily puzzle that presents the user with 16
@@ -42,18 +42,18 @@ commonalities within each category.
 Most commonly, said commonalities are semantic, often specifically words that
 appear within some given context.
 
-The words presented are ofen deliberately chosen for their ambiguity,
+The words presented are often deliberately chosen for their ambiguity,
 providing misdirection as part of the challenge.
 Even so, there is always only one possible solution.
 
 For example, in the puzzle dated 2025-10-15,
-'PINTO' and 'LIMA' may refer types of beans, whereas the
+'PINTO' and 'LIMA' may refer to types of beans, whereas the
 correct groupings are Ford models and NATO phonetic letters.
 Similarly, 'GOLF' is a model of car, but the only possible solution to
 the whole puzzle requires it be grouped with 'LIMA'.
 
 <img data-expand
-style="object-fit: cover; object-position: center;"
+alt="Connections solution example"
 src="{{ '/images/connections_solved.svg' | relative_url }}">
 
 
@@ -66,14 +66,14 @@ was fairly simplistic. The relevant components were:
  * Retrieval of puzzle information for a given date directly from NYT Games' API
  * Retrieval of [Stanford GloVe embeddings](https://nlp.stanford.edu/projects/glove)
  stored in a local MySQL database
- * k-means grouping on cosine similarities of the word vectors
+ * size-constrained k-means grouping of the GloVe vectors
 
 This version had a number of shortcomings.
 Perhaps the most notable, which `convector` aimed to resolve, was that
 the GloVe embeddings combined all senses of any given word. That is,
 because the vector of 'MUSTANG' combined both the car and the horse, that vector
 would not be as close to the vector of 'PINTO' as if both vectors only
-represented the cars. Because of this, a necessary prerequisite to
+represented the cars. Because of this, a prerequisite for
 solving the puzzle must be to felicitously represent not only the words
 themselves, but each distinct possible meaning of the words.
 
@@ -85,13 +85,13 @@ Thus the goal of `convector` became to:
 ### Thurnbauer et al.
 
 Meanwhile, {% nocite thurnbauer2023 --file references %}
-[Thurnbauer et al. (2023)](#mcq2008)
+[Thurnbauer et al. (2023)](#thurnbauer2023)
 present a method of unsupervised
 word-disambiguation by means of density-based clustering (DBSCAN) based on
 a given target word's context in a corpus.
 
 Their approach involved training a CBOW model on the German Wikipedia, then
-using that model to creating context vectors from the sum of the token vectors
+using that model to create context vectors from the sum of the token vectors
 for each word's context (k = 5). Those context vectors, representing every
 occurrence for each word, were then clustered with DBSCAN to produce clusters
 representing the distinct senses of a given word. They tuned the DBSCAN model
@@ -107,9 +107,9 @@ respectively.
 
 ## Approach
 
-I adapted a somewhat simplified version of Thurnbauer's
+I adapted a somewhat simplified version of Thurnbauer et al.'s
 word-disambiguation method to the task of the Connections solver.
-That is, to roughly recreate the word-disambiguation process and use the
+That is, I roughly recreated the word-disambiguation process and used the
 resulting cluster centroids as the basis for grouping words
 within any given Connections puzzle.
 
@@ -122,29 +122,29 @@ the CBOW model.
 
 To this end, I largely followed what Thurnbauer et al. described in their paper.
 That is, I also used Wikipedia as a corpus&mdash;albeit the English one.
-Similarly, I followed their lead in using Spacy for preprocessing and CBOW
+Similarly, I followed their lead in using spaCy for preprocessing and CBOW
 with a window of 5 for the model.
 
 Then, for each word in a given test puzzle, I created a vector for every context
-therof by averaging the trained embedding for each word in the individual
+thereof by averaging the trained embedding for each word in the individual
 context (Thurnbauer et al. summed context words, though this distinction
 does not affect the cosine comparison).
 
 For the DBSCAN clustering, my parameter selection was somewhat arbitrary:
-&epsilon;=.2 is close to their best result in their 'mars' example, and
-set minimum samples to 10 to keep the resulting clusters too numerous
+&epsilon;=.2 is close to their best result in their 'mars' example, and I
+set minimum samples to 10 to keep the resulting clusters from being too numerous
 (rather than their min samples of 5 for 'mars').
 I fit each word's set of context vectors to a DBSCAN model&mdash;that is,
 one DBSCAN for the set of one word's context vectors&mdash;and treated the
 centroid of each cluster as a representation of a word's distinct sense.
 
 Then, to identify closest-matching puzzle cards, I ran a cosine comparison
-of each of card's cluster centroids against all cluster centroid of other cards.
+of each card's cluster centroids against all cluster centroids of other cards.
 
 ## Results and Errors
 
 As it stands now, the results are imperfect, but may show some promise.
-consider the word set below from Connections No. 857 from 2025-10-15:
+Consider the word set below from Connections No. 857 from 2025-10-15:
 
 |     |       |       |       |       |
 | --- | :---: | :---: | :---: | :---: |
@@ -155,10 +155,10 @@ consider the word set below from Connections No. 857 from 2025-10-15:
 {: .no-header}
 <br>
 
-As an exploratory test, below are each word&mdash;in no particular order,
-but to the exclusion of 'olympic' and 'general' simply because of the extreme
+As an exploratory test, below is each word&mdash;in no particular order,
+but to the exclusion of 'olympic' and 'great' simply because of the extreme
 clustering time for those very common words' number of contexts&mdash;and
-the top closest (in terms of cosine similarity) cluster centroid vector.
+its three closest cluster centroids.
 
 <table>
   <tbody>
@@ -188,13 +188,14 @@ the top closest (in terms of cosine similarity) cluster centroid vector.
 </table><br>
 
 It's worth noting that this ranking does not incorporate the puzzle's
-requisite 4x4 grouping; they are only the closest matches between the multiple
-clusters/senses of each word to others.
+requisite 4x4 grouping (as `connector` did with its size-constrained k-means);
+they are only the closest matches between the multiple
+clusters/senses of each word and those of the other words.
 
-Thus the closest match among them, 'pinto'/'lima' at 0.9944, is consistent
+The closest match among them, 'pinto'/'lima' at 0.9944, is consistent
 with the very strong similarity between the names of beans. 
 It is less clear, from this view alone, whether the similarity between
-'mustang' and 'bronco' are because those are Ford models or because they
+'mustang' and 'bronco' is because those are Ford models or because they
 both refer to horses.
 
 Others, at a glance, are not readily evident, such as the
@@ -211,11 +212,12 @@ to tune each clustering model to an objective metric in that same way.
 In the case of very frequent words such as those excluded above, this
 would require a great deal of processing time
 (a single clustering of 'great', with 1.2M contexts, would take roughly
-3 hours on my hardware). This could reasonably
-be mitigated by taking a smaller sample of contexts rather every occurrence.
+3 hours on my hardware).
+This could reasonably be mitigated by taking a smaller sample of contexts
+rather than every occurrence.
 
-Assuming the clustering was appropriately tuned, then the next step would be
-apply the 4x4 requirement, organizing the highest scores to some optimal
+Assuming the clustering was appropriately tuned, the next step would be
+to apply the 4x4 requirement, organizing the highest scores to some optimal
 combination.
 
 Furthermore, Thurnbauer et al. also pointed out that a TF-IDF adjustment
@@ -225,7 +227,8 @@ context vectors. This leads me to consider that class-based TF-IDF à la BERTopi
 {% cite grootendorst2022 --file references %}
 could be useful in identifying the senses represented by each cluster.
 
-It's worth noting that not all Connections puzzles' solution categories
+A potential limitation for my approach, from the beginning,
+is that not all Connections puzzles' solution categories
 follow a pattern of semantic similarity. While some are explicitly based
 on a word's frequent context (as with the '___ seal' category), others
 are not based directly on meaning or have the semantic relation obscured.
@@ -234,23 +237,17 @@ For example, the puzzle dated 2026-11-05 had 'brando,' 'gig,' 'run,' and
 Basing a solution on distributional semantics,
 as I've attempted, would likely struggle with these.
 
-
-It is worth acknowledging that there is already a follow-up paper from
-some of the same authors as Thurnbauer et al.
-{% cite reisinger2024 --file references %};
-however, I have not yet delved into this later work.
-
-What I think is the most exciting course, however,
+Even so, what I think is the most exciting course that I would like to pursue
 is to explore how a neural network may be
 useful in the interest of a Connections solver.
 In particular, a Set Transformer
-{% cite lee2019settransformerframeworkattentionbased --file references %},
-where an unordered set of vectors (all of each card's cluster centroids)
-would be grouped as labels in the output.
+{% cite lee2019settransformerframeworkattentionbased --file references %}
+would take an unordered set of vectors (all of each card's cluster centroids)
+and output group labels.
 
 ## References
 
 {% bibliography --cited --file references %}
 
-<img class="logo-light" src="https://developer.nytimes.com/files/poweredby_nytimes_150b.png">
-<img class="logo-dark"  src="https://developer.nytimes.com/files/poweredby_nytimes_150c.png">
+<img class="logo-light" alt="Data provided by The New York Times" src="https://developer.nytimes.com/files/poweredby_nytimes_150b.png">
+<img class="logo-dark" alt="Data provided by The New York Times" src="https://developer.nytimes.com/files/poweredby_nytimes_150c.png">
