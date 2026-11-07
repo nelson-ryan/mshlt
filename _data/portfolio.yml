@@ -6,7 +6,7 @@
 - name: DIRTopic
   urlname: dirtopic
   repo: dirtopic
-  image: /images/arrow-gradient.svg
+  image: arrow-gradient.svg
   description: >-
     Identifying trending topics among internal email correspondence with
     BERTopic.
@@ -14,7 +14,7 @@
 - name: convector
   urlname: convector
   repo: convector
-  image: /images/connections.svg
+  image: connections.svg
   description: >-
     Categorizing related words via clustering of context vectors
     trained on Wikipedia.
@@ -22,7 +22,7 @@
 - name: whiskr
   urlname: whiskr
   repo: whiskr
-  image: /images/whiskrwide.png
+  image: whiskrwide.png
   description: >-
     Tracking my cat's weight and health by collecting and plotting
     data from automated litterboxes.
@@ -30,6 +30,6 @@
 - name: asofterworld
   urlname: asofterworld
   repo: asofterworld
-  image: /images/asw.jpg
+  image: asw.jpg
   description: >-
     Pipeline from webcomic images, OCR and OpenCV to SpaCy syntax parsing.

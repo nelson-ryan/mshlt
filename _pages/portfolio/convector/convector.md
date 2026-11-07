@@ -55,7 +55,7 @@ the whole puzzle requires it be grouped with 'LIMA'.
 
 <img data-expand
 alt="Connections solution example"
-src="{{ '/images/connections_solved.svg' | relative_url }}">
+src="{{ '/images/convector/connections_solved.svg' | relative_url }}">
 
 
 ### <span style="font-family: var(--font-mono)">connector</span>

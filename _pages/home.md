@@ -17,7 +17,7 @@ permalink: /
 
 <div class="banner-frame" markdown="0">
     <img data-expand style="aspect-ratio: 12/1; object-fit: cover; object-position: center 40%"
-        src="{{ '/images/artemis.jpg' | relative_url }}"
+        src="{{ '/images/home/artemis.jpg' | relative_url }}"
         title="Felis catus artemis"
         alt="Felis catus artemis"
         loading="lazy"
