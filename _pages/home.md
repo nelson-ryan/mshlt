@@ -79,7 +79,7 @@ database administrator, while much of my work was in creating scripts and
 utilities to support internal systems.
 
 I then chose to further my development skills within my familiar affinity of
-Linguistics; thus returned to the University of Arizona in the HLT program,
+Linguistics; thus I returned to the University of Arizona in the HLT program,
 thereby rejoining my new career path with my Linguistics background.
 
 In the capacity of a mass of mushy neurons piloting a skeleton wrapped in meat,
