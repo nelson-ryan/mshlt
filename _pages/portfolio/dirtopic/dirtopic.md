@@ -10,10 +10,12 @@ mermaid: true
 
 <div class="callout callout-info" markdown="0">
 {% include icon.html name="quote" class="callout-icon" %}
-<a style="font-weight:400" href="https://asofterworld.com/index.php?id=1213">
-My dream is to create a masterpiece
+<a style="font-weight:400" href="https://asofterworld.com/index.php?id=871">
+Sure, the police can read your emails,
 <br>
-that nobody ruins by understanding it.
+but what do you have to hide?
+<br>
+That was rhetorical. We already know.
 </a>
 </div>
 
