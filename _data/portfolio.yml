@@ -32,4 +32,4 @@
   repo: asofterworld
   image: asw.jpg
   description: >-
-    Pipeline from webcomic images, OCR and OpenCV to SpaCy syntax parsing.
+    Pipeline from webcomic images, OCR, and OpenCV to spaCy syntax parsing.
