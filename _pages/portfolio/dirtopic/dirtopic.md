@@ -341,16 +341,15 @@ over time, which is not a concern here.
 Meanwhile, it plots only raw frequency,
 which is problematic because large topics dominate.
 
-Much to my begrudging chagrin&mdash;but at the encouragement of my
-employer&mdash;the superpowered search-engine known as Claude produced a
-suggestion for an alternative: to borrow from
+The superpowered search-engine known as Claude led me to an alternative:
+to borrow from
 [Monroe et al. (2008)](#mcq2008) {% nocite mcq2008 --file references %}
 to use a log-odds ratio with an informative Dirichlet prior.
 I thus reviewed the paper and the suitability of
 this method to the goals of the project.
 
-While the *Fightin' Words* paper concerned identifying words' prominence
-between separate corpora, this adaptation of that method compares
+While Monroe et al.'s *Fightin' Words* paper concerned identifying words'
+prominence between separate corpora, this adaptation of that method compares
 a topic's share in a period to its own baseline of *k* preceding periods.
 Comparing a topic's share rather than raw counts helps to
 mitigate the effect of quiet periods, while the comparison of a topic
