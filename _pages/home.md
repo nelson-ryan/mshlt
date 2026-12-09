@@ -51,6 +51,13 @@ in [distributional semantics](/portfolio/convector/), which in turn applied
 directly to my internship project of
 [building a temporal topic model](/portfolio/dirtopic/).
 
+Presently, I am actively seeking a role in which to apply and expand my
+experience with NLP, vector semantics and machine learning,
+including neural models.
+If you or someone you know are hiring for a role that fits my skills&mdash;or
+if you are aware of such an opportunity&mdash;please reach out to me at
+[{{ site.email }}](mailto:{{site.email}}).
+
 My entry into NLP and Computational Linguistics was a return to the domain of
 Linguistics, long before which I focused on theoretical morphosyntax in the
 paradigm of Distributed Morphology, with an emphasis on
